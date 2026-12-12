@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { LayoutDashboard, LogOut, Package, Pencil, Plus, ReceiptText, Store, Trash2 } from "lucide-react";
+import { LayoutDashboard, LogOut, Package, Pencil, Plus, ReceiptText, Store, Trash2, Users } from "lucide-react";
 import { categoryById } from "@/lib/categories";
-import { ORDER_STATUSES, type Order, type OrderStatus, type Product } from "@/lib/types";
+import { ORDER_STATUSES, type Customer, type Order, type OrderStatus, type Product } from "@/lib/types";
 import { ProductEditor } from "./ProductEditor";
 
 const statusLabels: Record<OrderStatus, string> = {
@@ -26,7 +26,7 @@ const gel = (n: number) => `${n.toFixed(2)} ₾`;
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleString("ka-GE", { dateStyle: "short", timeStyle: "short" });
 
-type Tab = "dashboard" | "products" | "orders";
+type Tab = "dashboard" | "products" | "orders" | "customers";
 type Session = "loading" | "in" | "out" | "unconfigured";
 
 function Login({ onDone }: { onDone: () => void }) {
@@ -135,21 +135,85 @@ function OrdersTable({ orders, onStatus }: { orders: Order[]; onStatus?: (id: st
   );
 }
 
+/** One line describing what the shopper told us about themselves. */
+function profileSummary(c: Customer): string[] {
+  const { sizes, vehicles, kids, pets } = c.profile;
+  const parts: string[] = [];
+  const sizeText = [
+    sizes.shirt && `ზედა ${sizes.shirt}`,
+    sizes.pants && `შარვალი ${sizes.pants}`,
+    sizes.shoes && `ფეხსაცმელი ${sizes.shoes}`,
+  ].filter(Boolean);
+  if (sizeText.length) parts.push(sizeText.join(", "));
+  if (vehicles.length) parts.push(vehicles.map((v) => `${v.make} ${v.model} ${v.year}`).join(", "));
+  if (kids.length) parts.push(`შვილები: ${kids.length}`);
+  if (pets.length) parts.push(pets.map((p) => `${p.type === "dog" ? "ძაღლი" : "კატა"} (${p.size})`).join(", "));
+  return parts;
+}
+
+function CustomersTable({ customers, orders }: { customers: Customer[]; orders: Order[] }) {
+  if (!customers.length) return <p className="text-muted">ვერაფერი მოიძებნა.</p>;
+  return (
+    <div className="overflow-x-auto rounded-card border border-line bg-card">
+      <table className="w-full min-w-[720px] text-left text-sm">
+        <thead className="border-b border-line text-xs text-muted">
+          <tr>
+            <th className="p-3">მომხმარებელი</th>
+            <th className="p-3">რეგისტრაცია</th>
+            <th className="p-3 text-right">შეკვეთები</th>
+            <th className="p-3 text-right">დახარჯული</th>
+            <th className="p-3">პროფილი</th>
+          </tr>
+        </thead>
+        <tbody>
+          {customers.map((c) => {
+            const mine = orders.filter((o) => o.userId === c.id);
+            const spent = mine.filter((o) => o.status !== "cancelled").reduce((sum, o) => sum + o.total, 0);
+            const summary = profileSummary(c);
+            return (
+              <tr key={c.id} className="border-b border-line align-top last:border-0">
+                <td className="p-3">
+                  <span className="font-semibold">{c.name}</span>
+                  <br />
+                  <span className="break-all text-xs text-muted">{c.email}</span>
+                </td>
+                <td className="p-3 text-muted">{formatDate(c.createdAt)}</td>
+                <td className="p-3 text-right tabular-nums">{mine.length}</td>
+                <td className="p-3 text-right font-semibold tabular-nums">{gel(spent)}</td>
+                <td className="p-3 text-xs text-muted">
+                  {summary.length ? summary.map((line) => <div key={line}>{line}</div>) : "არ არის შევსებული"}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function AdminPage() {
   const [session, setSession] = useState<Session>("loading");
   const [tab, setTab] = useState<Tab>("dashboard");
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [customerQuery, setCustomerQuery] = useState("");
   const [editing, setEditing] = useState<Product | "new" | null>(null);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
-    const [p, o] = await Promise.all([fetch("/api/admin/products"), fetch("/api/admin/orders")]);
-    if (p.status === 401 || o.status === 401) return setSession("out");
-    if (!p.ok || !o.ok) return setError("მონაცემების ჩატვირთვა ვერ მოხერხდა.");
+    const [p, o, u] = await Promise.all([
+      fetch("/api/admin/products"),
+      fetch("/api/admin/orders"),
+      fetch("/api/admin/users"),
+    ]);
+    if (p.status === 401 || o.status === 401 || u.status === 401) return setSession("out");
+    if (!p.ok || !o.ok || !u.ok) return setError("მონაცემების ჩატვირთვა ვერ მოხერხდა.");
     setProducts(await p.json());
     setOrders(await o.json());
+    setCustomers(await u.json());
     setError("");
     setSession("in");
   }, []);
@@ -200,6 +264,7 @@ export default function AdminPage() {
     { id: "dashboard", label: "მთავარი", icon: <LayoutDashboard size={18} aria-hidden="true" /> },
     { id: "products", label: `პროდუქტები (${products.length})`, icon: <Package size={18} aria-hidden="true" /> },
     { id: "orders", label: `შეკვეთები (${orders.length})`, icon: <ReceiptText size={18} aria-hidden="true" /> },
+    { id: "customers", label: `მომხმარებლები (${customers.length})`, icon: <Users size={18} aria-hidden="true" /> },
   ];
 
   return (
@@ -248,7 +313,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Kpi label="შემოსავალი" value={gel(revenue)} note="გაუქმებულების გარეშე" />
               <Kpi label="შეკვეთები" value={String(orders.length)} note={`ახალი: ${orders.filter((o) => o.status === "new").length}`} />
-              <Kpi label="პროდუქტები" value={String(products.length)} />
+              <Kpi label="პროდუქტები" value={String(products.length)} note={`მომხმარებლები: ${customers.length}`} />
               <Kpi label="მარაგი ამოწურულია" value={String(products.filter((p) => p.stock === 0).length)} />
             </div>
             <h2 className="text-lg font-semibold">ბოლო შეკვეთები</h2>
@@ -324,6 +389,32 @@ export default function AdminPage() {
               </div>
             </>
           ))}
+
+        {tab === "customers" && (
+          <>
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-2xl font-bold">მომხმარებლები</h1>
+              <input
+                type="search"
+                className="field ml-auto w-full sm:w-64"
+                placeholder="ძებნა სახელით ან ელფოსტით"
+                aria-label="მომხმარებლის ძებნა"
+                value={customerQuery}
+                onChange={(e) => setCustomerQuery(e.target.value)}
+              />
+            </div>
+            <p className="text-sm text-muted">
+              აქ ჩანან მხოლოდ დარეგისტრირებული მომხმარებლები. სტუმრად გაფორმებული შეკვეთები „შეკვეთებშია“.
+            </p>
+            <CustomersTable
+              orders={orders}
+              customers={customers.filter((c) => {
+                const cq = customerQuery.trim().toLowerCase();
+                return !cq || c.name.toLowerCase().includes(cq) || c.email.includes(cq);
+              })}
+            />
+          </>
+        )}
 
         {tab === "orders" && (
           <>

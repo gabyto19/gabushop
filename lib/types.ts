@@ -72,6 +72,12 @@ export interface Account {
   name: string;
 }
 
+/** A shopper as the admin panel sees them. */
+export interface Customer extends Account {
+  createdAt: string;
+  profile: Profile;
+}
+
 export interface CartItem {
   slug: string;
   size?: string;

@@ -2,8 +2,8 @@ import "server-only";
 import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import { promisify } from "util";
-import type { Account, PetSize, Profile } from "../types";
-import { readJson, writeJson } from "./storage";
+import type { Account, Customer, PetSize, Profile } from "../types";
+import { listKeys, readJson, writeJson } from "./storage";
 
 const scryptAsync = promisify(scrypt) as (password: string, salt: Buffer, keylen: number) => Promise<Buffer>;
 
@@ -42,6 +42,16 @@ async function passwordMatches(password: string, stored: string): Promise<boolea
 
 export const getUser = (id: string) => (/^[a-f0-9]{32}$/.test(id) ? readJson<UserRecord>(userKey(id)) : null);
 export const saveUser = (user: UserRecord) => writeJson(userKey(user.id), user);
+
+/** All registered shoppers, newest first, without credentials. */
+export async function listUsers(): Promise<Customer[]> {
+  const keys = await listKeys("users/");
+  const users = await Promise.all(keys.map((k) => readJson<UserRecord>(k)));
+  return users
+    .filter((u): u is UserRecord => u !== null)
+    .map((u) => ({ ...toAccount(u), createdAt: u.createdAt, profile: { ...emptyProfile, ...u.profile } }))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
 
 /** Returns null when the email is already registered. */
 export async function createUser(email: string, name: string, password: string): Promise<UserRecord | null> {
