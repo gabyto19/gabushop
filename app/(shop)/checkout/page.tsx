@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CircleCheck, FlaskConical } from "lucide-react";
 import { Price } from "@/components/ui";
+import { useAccount } from "@/lib/account";
 import { useT } from "@/lib/i18n";
 import { useCatalog } from "@/components/CatalogProvider";
 import { recordOrder, useStore } from "@/lib/store";
@@ -12,6 +13,7 @@ import type { Order } from "@/lib/types";
 export default function CheckoutPage() {
   const { t, locale } = useT();
   const { cart } = useStore();
+  const { user } = useAccount();
   const { bySlug: productBySlug } = useCatalog();
   const [done, setDone] = useState<Order>();
   const [busy, setBusy] = useState(false);
@@ -83,7 +85,7 @@ export default function CheckoutPage() {
             <legend className="px-1 font-semibold">{t("contact")}</legend>
             <label className="text-sm">
               {t("fullName")}
-              <input name="name" required autoComplete="name" className="field mt-1" />
+              <input key={user?.id} name="name" required autoComplete="name" defaultValue={user?.name} className="field mt-1" />
             </label>
             <label className="text-sm">
               {t("phone")}

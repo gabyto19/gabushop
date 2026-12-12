@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Search, ShoppingBag, Store, User, Wrench } from "lucide-react";
+import { useAccount } from "@/lib/account";
 import { useT } from "@/lib/i18n";
 import { categories } from "@/lib/categories";
 import { update, useStore } from "@/lib/store";
@@ -18,6 +19,7 @@ const locales: { id: Locale; label: string }[] = [
 export function Header() {
   const { t, locale } = useT();
   const { cart } = useStore();
+  const { user } = useAccount();
   const router = useRouter();
   const count = cart.reduce((n, i) => n + i.qty, 0);
 
@@ -66,9 +68,9 @@ export function Header() {
             <Wrench size={18} className="text-primary" aria-hidden="true" />
             <span className="hidden lg:inline">{t("partsFinder")}</span>
           </Link>
-          <Link href="/profile" className="btn btn-ghost border-transparent px-3" aria-label={t("profile")}>
+          <Link href={user ? "/profile" : "/account"} className="btn btn-ghost border-transparent px-3" aria-label={user ? t("profile") : t("signIn")}>
             <User size={18} aria-hidden="true" />
-            <span className="hidden lg:inline">{t("profile")}</span>
+            <span className="hidden max-w-28 truncate lg:inline">{user ? user.name : t("signIn")}</span>
           </Link>
           <Link href="/cart" className="btn px-3" aria-label={t("cart")}>
             <ShoppingBag size={18} aria-hidden="true" />

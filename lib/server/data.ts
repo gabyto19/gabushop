@@ -38,6 +38,9 @@ export async function listOrders(): Promise<Order[]> {
   return orders.filter((o): o is Order => o !== null).sort((a, b) => b.date.localeCompare(a.date));
 }
 
+export const getOrder = (id: string) =>
+  /^GS-[A-Z0-9]+$/.test(id) ? readJson<Order>(`${ORDER_PREFIX}${id}.json`) : null;
+
 export async function setOrderStatus(id: string, status: OrderStatus): Promise<Order | null> {
   const key = `${ORDER_PREFIX}${id}.json`;
   const order = await readJson<Order>(key);

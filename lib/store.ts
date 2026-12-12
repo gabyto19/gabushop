@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { CartItem, Currency, Locale, Order, Profile } from "./types";
 
-// Everything the shopper owns lives in the browser for now (no backend yet).
+// Browser-side state. For signed-in shoppers lib/account.ts mirrors the profile to the server.
 export interface State {
   locale: Locale;
   currency: Currency;
@@ -38,12 +38,12 @@ function load() {
   }
 }
 
-function subscribe(cb: () => void) {
+export function subscribe(cb: () => void) {
   listeners.add(cb);
   return () => listeners.delete(cb);
 }
 
-function getSnapshot() {
+export function getSnapshot() {
   load();
   return state;
 }

@@ -65,6 +65,13 @@ export interface Profile {
   pets: Pet[];
 }
 
+/** Public part of a shopper account. */
+export interface Account {
+  id: string;
+  email: string;
+  name: string;
+}
+
 export interface CartItem {
   slug: string;
   size?: string;
@@ -84,6 +91,8 @@ export interface Order {
   name: string;
   phone: string;
   address: string;
+  /** set when the shopper was signed in at checkout */
+  userId?: string;
 }
 
 /** fits: matches the profile; no: does not match; unknown: profile data missing */

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Baby, Bike, Car, Cat, Dog, Ruler, ShieldCheck, Trash2 } from "lucide-react";
 import { emptyVehicle, isComplete, VehiclePicker } from "@/components/VehiclePicker";
+import { signOut, useAccount } from "@/lib/account";
 import { useT } from "@/lib/i18n";
 import { setProfile, uid, useStore } from "@/lib/store";
 import type { PetSize, PetType } from "@/lib/types";
@@ -41,6 +42,7 @@ function RemoveButton({ onClick, label }: { onClick: () => void; label: string }
 export default function ProfilePage() {
   const { t } = useT();
   const { profile } = useStore();
+  const { ready, user } = useAccount();
   const [vehicle, setVehicle] = useState(emptyVehicle);
   const [kid, setKid] = useState({ name: "", shoeSize: "" });
   const [pet, setPet] = useState<{ name: string; type: PetType; size: PetSize }>({ name: "", type: "dog", size: "M" });
@@ -51,9 +53,28 @@ export default function ProfilePage() {
         <h1 className="text-2xl font-bold md:text-3xl">{t("profile")}</h1>
         <p className="mt-2 flex items-start gap-2 text-sm text-muted">
           <ShieldCheck size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-          {t("profileHint")}
+          {user ? t("accountSynced") : t("profileHint")}
         </p>
       </div>
+
+      {ready && (
+        <div className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface-low p-4 text-sm">
+          {user ? (
+            <>
+              <p className="min-w-0 flex-1">
+                {t("signedInAs")} <span className="font-semibold">{user.name}</span>{" "}
+                <span className="break-all text-muted">({user.email})</span>
+              </p>
+              <button type="button" className="btn btn-ghost" onClick={() => signOut()}>{t("signOut")}</button>
+            </>
+          ) : (
+            <>
+              <p className="min-w-0 flex-1">{t("accountGuest")}</p>
+              <Link href="/account" className="btn">{t("signIn")} / {t("signUp")}</Link>
+            </>
+          )}
+        </div>
+      )}
 
       <Section icon={<Ruler size={20} />} title={t("mySizes")}>
         <div className="grid gap-3 sm:grid-cols-3">

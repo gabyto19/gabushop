@@ -1,5 +1,6 @@
 import { randomInt } from "crypto";
 import { readProducts, saveOrder } from "@/lib/server/data";
+import { currentUser, saveUser } from "@/lib/server/users";
 import type { Order } from "@/lib/types";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -45,6 +46,10 @@ export async function POST(request: Request) {
     phone,
     address,
   };
+  // Signed-in shoppers get the order linked to their account.
+  const user = await currentUser();
+  if (user) order.userId = user.id;
   await saveOrder(order);
+  if (user) await saveUser({ ...user, orderIds: [order.id, ...user.orderIds].slice(0, 500) });
   return Response.json(order, { status: 201 });
 }
