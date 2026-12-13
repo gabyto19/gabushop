@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { Search, ShoppingBag, Store, User, Wrench } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useAccount } from "@/lib/account";
 import { useT } from "@/lib/i18n";
 import { categories } from "@/lib/categories";
@@ -16,81 +16,145 @@ const locales: { id: Locale; label: string }[] = [
   { id: "en", label: "Eng" },
 ];
 
+const iconButton = "flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-low";
+
 export function Header() {
   const { t, locale } = useT();
   const { cart } = useStore();
   const { user } = useAccount();
   const router = useRouter();
+  const pathname = usePathname();
+  const [panel, setPanel] = useState<"menu" | "search" | null>(null);
   const count = cart.reduce((n, i) => n + i.qty, 0);
+  const toggle = (p: "menu" | "search") => setPanel((cur) => (cur === p ? null : p));
+  const close = () => setPanel(null);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  const links = [
+    { href: "/catalog", label: t("catalog") },
+    { href: "/parts", label: t("partsFinder") },
+    { href: "/profile", label: t("profile") },
+  ];
+  const linkClass = (href: string) =>
+    `transition-colors hover:text-ink ${pathname === href ? "font-medium text-ink" : "text-muted"}`;
+
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-card">
-      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-3 px-4 py-3 md:flex-nowrap md:gap-6 md:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-on-primary">
-            <Store size={20} aria-hidden="true" />
-          </span>
-          <span className="text-xl font-bold">GabuShop</span>
+    <header className="sticky top-0 z-30 bg-surface">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-5 md:h-20 md:px-12">
+        <Link href="/" onClick={close} className="mr-auto text-xl font-bold tracking-tight md:mr-0 md:text-[22px]">
+          GabuShop
         </Link>
 
-        <form
-          role="search"
-          className="relative order-3 w-full md:order-none md:max-w-2xl md:flex-1"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = new FormData(e.currentTarget).get("q")?.toString().trim() ?? "";
-            router.push(q ? `/catalog?q=${encodeURIComponent(q)}` : "/catalog");
-          }}
-        >
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-outline" aria-hidden="true" />
-          <input name="q" type="search" placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} className="field pl-10" />
-        </form>
+        <nav aria-label={t("menu")} className="mx-auto hidden items-center gap-8 text-sm md:flex">
+          <button
+            type="button"
+            aria-expanded={panel === "menu"}
+            onClick={() => toggle("menu")}
+            className={`transition-colors hover:text-ink ${panel === "menu" ? "font-medium text-ink" : "text-muted"}`}
+          >
+            {t("categories")}
+          </button>
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={close} className={linkClass(l.href)}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1 md:gap-2">
-          <div className="flex rounded-lg border border-line p-0.5 text-xs font-semibold" role="group" aria-label="Language">
-            {locales.map((l) => (
+        <div className="mr-1 flex items-center text-[13px] md:mr-3" role="group" aria-label="Language">
+          {locales.map((l, i) => (
+            <span key={l.id} className="flex items-center">
+              {i > 0 && <span className="text-line" aria-hidden="true">/</span>}
               <button
-                key={l.id}
                 type="button"
                 aria-pressed={locale === l.id}
                 onClick={() => update(() => ({ locale: l.id }))}
-                className={`rounded-md px-2 py-1.5 ${locale === l.id ? "bg-primary text-on-primary" : "text-muted hover:bg-surface-mid"}`}
+                className={`px-1.5 py-2 transition-colors hover:text-ink ${locale === l.id ? "font-semibold text-ink" : "text-muted"}`}
               >
                 {l.label}
               </button>
-            ))}
-          </div>
-          <Link href="/parts" className="btn btn-ghost px-3" aria-label={t("partsFinder")}>
-            <Wrench size={18} className="text-primary" aria-hidden="true" />
-            <span className="hidden lg:inline">{t("partsFinder")}</span>
-          </Link>
-          <Link href={user ? "/profile" : "/account"} className="btn btn-ghost border-transparent px-3" aria-label={user ? t("profile") : t("signIn")}>
-            <User size={18} aria-hidden="true" />
-            <span className="hidden max-w-28 truncate lg:inline">{user ? user.name : t("signIn")}</span>
-          </Link>
-          <Link href="/cart" className="btn px-3" aria-label={t("cart")}>
-            <ShoppingBag size={18} aria-hidden="true" />
-            <span className="hidden lg:inline">{t("cart")}</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-on-primary px-1.5 text-xs text-primary">
-              {count}
             </span>
-          </Link>
-        </div>
-      </div>
-
-      <nav aria-label={t("catalog")} className="border-t border-line">
-        <div className="mx-auto flex max-w-[1360px] gap-5 overflow-x-auto px-4 py-2.5 text-sm font-semibold md:px-8">
-          {categories.map((c) => (
-            <Link key={c.id} href={`/catalog?category=${c.id}`} className="whitespace-nowrap hover:text-primary">
-              {c.name[locale]}
-            </Link>
           ))}
         </div>
-      </nav>
+
+        <button type="button" className={iconButton} aria-label={t("search")} aria-expanded={panel === "search"} onClick={() => toggle("search")}>
+          <Search size={20} strokeWidth={1.5} aria-hidden="true" />
+        </button>
+        <Link
+          href={user ? "/profile" : "/account"}
+          onClick={close}
+          className={`${iconButton} hidden sm:flex`}
+          aria-label={user ? user.name : t("signIn")}
+          title={user ? user.name : t("signIn")}
+        >
+          <User size={20} strokeWidth={1.5} aria-hidden="true" />
+        </Link>
+        <Link href="/cart" onClick={close} className="flex h-10 items-center gap-1 rounded-full px-2 hover:bg-surface-low" aria-label={`${t("cart")}: ${count}`}>
+          <ShoppingBag size={20} strokeWidth={1.5} aria-hidden="true" />
+          <span className="min-w-3 text-xs font-semibold tabular-nums">{count}</span>
+        </Link>
+        <button type="button" className={`${iconButton} md:hidden`} aria-label={t("menu")} aria-expanded={panel === "menu"} onClick={() => toggle("menu")}>
+          {panel === "menu" ? <X size={20} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.5} aria-hidden="true" />}
+        </button>
+      </div>
+
+      {panel === "search" && (
+        <div className="border-t border-line">
+          <form
+            role="search"
+            className="mx-auto flex max-w-[1440px] items-center gap-3 px-5 py-4 md:px-12"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = new FormData(e.currentTarget).get("q")?.toString().trim() ?? "";
+              close();
+              router.push(q ? `/catalog?q=${encodeURIComponent(q)}` : "/catalog");
+            }}
+          >
+            <Search size={20} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden="true" />
+            <input
+              name="q"
+              type="search"
+              autoFocus
+              placeholder={t("searchPlaceholder")}
+              aria-label={t("searchPlaceholder")}
+              className="min-w-0 flex-1 bg-transparent py-2 text-lg outline-none placeholder:text-outline"
+            />
+            <button type="submit" className="btn px-5 py-2.5">{t("search")}</button>
+          </form>
+        </div>
+      )}
+
+      {panel === "menu" && (
+        <div className="border-t border-line">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-8 md:px-12">
+            <nav aria-label={t("menu")} className="flex flex-col gap-4 text-lg font-medium md:hidden">
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} onClick={close}>
+                  {l.label}
+                </Link>
+              ))}
+              <Link href={user ? "/profile" : "/account"} onClick={close} className="sm:hidden">
+                {user ? user.name : t("signIn")}
+              </Link>
+            </nav>
+            <nav aria-label={t("categories")}>
+              <p className="mb-4 text-[13px] text-muted">{t("categories")}</p>
+              <ul className="grid gap-x-8 gap-y-3 text-lg font-medium sm:grid-cols-2 md:grid-cols-4 md:text-xl">
+                {categories.map((c) => (
+                  <li key={c.id}>
+                    <Link href={`/catalog?category=${c.id}`} onClick={close} className="hover:text-primary">
+                      {c.name[locale]}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
@@ -98,20 +162,15 @@ export function Header() {
 export function Footer() {
   const { t } = useT();
   return (
-    <footer className="mt-12 border-t border-line bg-surface-low">
-      <div className="mx-auto grid max-w-[1360px] gap-6 px-4 py-8 text-sm md:grid-cols-3 md:px-8">
-        <div>
-          <p className="text-base font-semibold">GabuShop</p>
-          <p className="mt-1 text-muted">{t("footerAbout")}</p>
-          <p className="mt-1 text-muted">{t("priceHint")}</p>
-        </div>
-        <div className="flex flex-col gap-1">
-          <Link href="/catalog" className="hover:underline">{t("catalog")}</Link>
-          <Link href="/parts" className="hover:underline">{t("partsFinder")}</Link>
-          <Link href="/profile" className="hover:underline">{t("profile")}</Link>
-          <Link href="/orders" className="hover:underline">{t("myOrders")}</Link>
-        </div>
-        <p className="text-muted">© 2026 GabuShop</p>
+    <footer className="mt-20">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-10 text-[13px] text-muted md:flex-row md:items-center md:justify-between md:px-12">
+        <p>© 2026 GabuShop · {t("priceHint")}</p>
+        <nav className="flex flex-wrap gap-x-8 gap-y-2">
+          <Link href="/catalog" className="hover:text-ink">{t("catalog")}</Link>
+          <Link href="/parts" className="hover:text-ink">{t("partsFinder")}</Link>
+          <Link href="/profile" className="hover:text-ink">{t("profile")}</Link>
+          <Link href="/orders" className="hover:text-ink">{t("myOrders")}</Link>
+        </nav>
       </div>
     </footer>
   );

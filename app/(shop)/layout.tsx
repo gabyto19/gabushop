@@ -4,7 +4,7 @@ export default function ShopLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <Header />
-      <main className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col gap-10 px-4 py-6 md:px-8 md:py-8">
+      <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-12 px-5 py-6 md:gap-20 md:px-12 md:py-12">
         {children}
       </main>
       <Footer />

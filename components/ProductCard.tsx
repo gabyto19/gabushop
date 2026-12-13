@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Check, ShoppingBag } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { preferredSize } from "@/lib/products";
 import { addToCart, useStore } from "@/lib/store";
 import type { Product } from "@/lib/types";
-import { FitBadge, Price, ProductImage, StockBadge } from "./ui";
+import { FitBadge, Price, ProductImage } from "./ui";
 
 export function ProductCard({ product }: { product: Product }) {
   const { t, locale } = useT();
@@ -27,30 +27,33 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="flex flex-col rounded-card border border-line bg-card p-3 transition-shadow hover:shadow-card md:p-4">
-      <Link href={href} className="block overflow-hidden rounded-lg">
-        <ProductImage product={product} />
-      </Link>
-      <p className="mt-3 text-xs font-semibold text-muted">{product.brand}</p>
-      <Link href={href} className="mt-1 text-sm font-semibold leading-snug hover:text-primary md:text-base">
-        {product.name[locale]}
-      </Link>
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <StockBadge product={product} />
-        <FitBadge product={product} />
+    <article className="group flex flex-col">
+      <div className="relative">
+        <Link href={href} className="block overflow-hidden rounded-card" tabIndex={-1} aria-hidden="true">
+          <ProductImage product={product} className="w-full text-lg transition-opacity duration-150 group-hover:opacity-80 md:text-2xl" />
+        </Link>
+        {product.stock > 0 && (
+          <button
+            type="button"
+            onClick={quickAdd}
+            aria-label={`${t("addToCart")}: ${product.name[locale]}`}
+            className={`absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 ${
+              added ? "bg-primary text-on-primary" : "bg-surface text-ink hover:bg-primary hover:text-on-primary"
+            }`}
+          >
+            {added ? <Check size={18} strokeWidth={1.75} aria-hidden="true" /> : <Plus size={18} strokeWidth={1.75} aria-hidden="true" />}
+          </button>
+        )}
       </div>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
-        <Price gel={product.price} className="text-lg" />
-        <button
-          type="button"
-          className="btn px-3 py-2"
-          disabled={product.stock === 0}
-          onClick={quickAdd}
-          aria-label={`${t("addToCart")}: ${product.name[locale]}`}
-        >
-          {added ? <Check size={16} aria-hidden="true" /> : <ShoppingBag size={16} aria-hidden="true" />}
-          <span>{added ? "✓" : t("add")}</span>
-        </button>
+      <div className="mt-4 flex flex-col gap-1">
+        <FitBadge product={product} />
+        <Link href={href} className="font-medium leading-snug hover:text-primary [overflow-wrap:anywhere]">
+          {product.name[locale]}
+        </Link>
+        <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+          <Price gel={product.price} />
+          {product.stock === 0 && <span>{t("outOfStock")}</span>}
+        </p>
       </div>
     </article>
   );
@@ -58,7 +61,7 @@ export function ProductCard({ product }: { product: Product }) {
 
 export function ProductGrid({ items }: { items: Product[] }) {
   return (
-    <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-8 md:gap-y-14 lg:grid-cols-4">
       {items.map((p) => (
         <ProductCard key={p.slug} product={p} />
       ))}

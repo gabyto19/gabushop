@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="ka"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GabuShop — ნაწილების ძებნა</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#00534F',
+        'light-primary': '#00534F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F5F5F5',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#111111',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5F5F5',
+        'light-on-secondary-container': '#111111',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#00534F',
+        'light-on-success': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EFEFEF',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#5E5E5E',
+        'light-outline': '#737373',
+        'light-outline-variant': '#E5E5E5',
+        'dark-primary': '#91D2CD',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#1E2222',
+        'dark-on-primary-container': '#F5F5F5',
+        'dark-secondary': '#F5F5F5',
+        'dark-on-secondary': '#111111',
+        'dark-secondary-container': '#1E2222',
+        'dark-on-secondary-container': '#F5F5F5',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-success': '#91D2CD',
+        'dark-on-success': '#003734',
+        'dark-background': '#111111',
+        'dark-on-background': '#F5F5F5',
+        'dark-surface': '#111111',
+        'dark-surface-container-lowest': '#161616',
+        'dark-surface-container-low': '#1C1C1C',
+        'dark-surface-container': '#242424',
+        'dark-surface-container-high': '#2E2E2E',
+        'dark-on-surface': '#F5F5F5',
+        'dark-on-surface-variant': '#A3A3A3',
+        'dark-outline': '#737373',
+        'dark-outline-variant': '#2A2A2A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Georgian"', 'sans-serif'],
+        'headline': ['"Noto Sans Georgian"', 'sans-serif'],
+        'title': ['"Noto Sans Georgian"', 'sans-serif'],
+        'body': ['"Noto Sans Georgian"', 'sans-serif'],
+        'label': ['"Noto Sans Georgian"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '74px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '50px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+    <div class="max-w-[1280px] mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">storefront</span>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">GabuShop</span>
+      </a>
+      <label class="flex-1 max-w-md relative flex items-center min-w-0">
+        <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+        <input type="search" placeholder="მოძებნე პროდუქტი, ბრენდი ან ნაწილი..." class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low pl-10 pr-4 py-2 text-body-md">
+      </label>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="inline-flex items-center rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-0.5">
+          <button type="button" class="px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">ქარ</span></button>
+          <button type="button" class="px-2.5 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Рус</span></button>
+          <button type="button" class="px-2.5 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Eng</span></button>
+        </div>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="თემის შეცვლა" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">build</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">ნაწილების ძებნა</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">შესვლა</span>
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">კალათა</span>
+          <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-on-primary text-light-primary dark:bg-dark-on-primary dark:text-dark-primary tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md">3</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-6 py-8 flex flex-col gap-8">
+    <!-- Vehicle Selector Panel -->
+    <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-7 flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">ნაწილების ძებნა ავტომობილის მიხედვით</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">აირჩიე მარკა, მოდელი და წელი — იხილე მხოლოდ 100% თავსებადი ნაწილები.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">
+          <span class="material-symbols-outlined text-[16px]">garage</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">ავტოფარეხიდან: Toyota Camry 2019</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4 items-end">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md">მარკა</span>
+          <select class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-3.5 py-2.5 text-body-md">
+            <option selected>Toyota</option>
+            <option>BMW</option>
+            <option>Mercedes-Benz</option>
+            <option>Honda</option>
+            <option>Yamaha (მოტო)</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md">მოდელი</span>
+          <select class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-3.5 py-2.5 text-body-md">
+            <option selected>Camry (XV70)</option>
+            <option>RAV4</option>
+            <option>Prius</option>
+            <option>Corolla</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md">გამოშვების წელი</span>
+          <select class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-3.5 py-2.5 text-body-md">
+            <option selected>2019</option>
+            <option>2020</option>
+            <option>2021</option>
+            <option>2022</option>
+          </select>
+        </label>
+        <button type="button" class="py-2.5 px-6 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">search</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">ნაწილების ჩვენება</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Compatible Parts Results -->
+    <section class="flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">თავსებადი ნაწილები: Toyota Camry 2019</h2>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">ნაპოვნია 3 ნაწილი</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 items-stretch">
+        <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-4 flex flex-col gap-3 h-full">
+          <div class="relative rounded overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4bzZe7V5Zg0tQerWDjI8hP-XLJqhSEDDLxYIHUe6Rqcqgb-MD5-EFGCFJmv1fwkpr3jaroNgZat7JyGOJFO68_pl2eT05lGvs56Gp2qF6qEhs_AFPbwFxBxHaqzWrFFT8UjxHXhGWAcy5yV4BrijPtQPlNokULiLmO3OhOOOlJNVNAiTXjWPehNPFVZmW2Vuyd2bjnYHZlTRtZal4PX_VypQuBiJEfs3-Du7ijr2qGrT9NEyGaSMtX0CXQwed" alt="Brembo ხუნდები" class="w-full h-full object-cover">
+            <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">
+              <span class="material-symbols-outlined text-[14px]">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">თავსებადია შენს მანქანასთან</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-1 flex-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Brembo • წინა ხუნდები</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">კერამიკული სამუხრუჭე ხუნდები P83154</h3>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-success dark:text-dark-success">მარაგშია</span>
+          </div>
+          <footer class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">245.00 ₾</span>
+            <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">დამატება</span></button>
+          </footer>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-4 flex flex-col gap-3 h-full">
+          <div class="relative rounded overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQt4-AXaKyPsJu7TyI-LjFv_LPc9vHK6aiM_ymY81iwUoXnTK7LlKpUVHO7UIBWZ1TXtl-TQppVg6PELg08WLc8-eMKPxlZlYg8L2iYbyxy3_7UJq6JsNwXP8_dn2dgTCrtf2zjKuTvfubdFSyoGE1nhsujOwTdDgRhw3tKMlCsuxJyT86spnGaXRxR0E9Bw6Lswqo8XpZxpRzFiMYOSAP57-1tDzhb4qUSXskYve1cyJQPuxGgf_ed5TLHZQ" alt="Bosch ზეთის ფილტრი" class="w-full h-full object-cover">
+            <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">
+              <span class="material-symbols-outlined text-[14px]">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">თავსებადია შენს მანქანასთან</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-1 flex-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bosch • ძრავის სერვისი</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">ზეთის ფილტრი და 0W-20 ზეთის ნაკრები</h3>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-success dark:text-dark-success">მარაგშია</span>
+          </div>
+          <footer class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">164.00 ₾</span>
+            <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">დამატება</span></button>
+          </footer>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-4 flex flex-col gap-3 h-full">
+          <div class="relative rounded overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAooTlm7QOJDveTQ5Ui95_IzpQfIhEfCSm7fR4yT6vChjum1NnTAjkpwdjw5O6PLDUuHlHtdLSlfeabz8M3l_e9ccR2cmzT2Hc_6PJsTVk6c_HxkVqTSWOwmz0M1Dy_5ySTwH6ZBMpbxxZsrAgreitS1v7uDhVZvqFwT_875AoobvhXSdt1pLwlFgVse3qtBNletha2cTzHKW8OaWb8brcaX3_a9E90MkHx9Fdfmn1eUZO0FTqZ4g" alt="Bosch საქარე მინის საწმენდები" class="w-full h-full object-cover">
+            <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">
+              <span class="material-symbols-outlined text-[14px]">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">თავსებადია შენს მანქანასთან</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-1 flex-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bosch • საქარე მინა</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">საქარე მინის საწმენდები AeroTwin</h3>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-warning dark:text-dark-warning">დარჩა 2 ცალი</span>
+          </div>
+          <footer class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">78.00 ₾</span>
+            <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">დამატება</span></button>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>

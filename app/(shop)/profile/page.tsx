@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Baby, Bike, Car, Cat, Dog, Ruler, ShieldCheck, Trash2 } from "lucide-react";
+import { Bike, Car, Cat, Dog, Trash2 } from "lucide-react";
 import { emptyVehicle, isComplete, VehiclePicker } from "@/components/VehiclePicker";
 import { signOut, useAccount } from "@/lib/account";
 import { useT } from "@/lib/i18n";
@@ -19,13 +19,10 @@ const sizeOptions = {
 };
 const kidShoeOptions = range(20, 35);
 
-function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 rounded-card border border-line bg-card p-4 md:p-6">
-      <h2 className="flex items-center gap-2 text-lg font-semibold">
-        <span className="text-primary">{icon}</span>
-        {title}
-      </h2>
+    <section className="flex flex-col gap-5 border-t border-line pt-10 md:pt-14">
+      <h2 className="text-2xl font-bold md:text-[28px]">{title}</h2>
       {children}
     </section>
   );
@@ -33,8 +30,8 @@ function Section({ icon, title, children }: { icon: React.ReactNode; title: stri
 
 function RemoveButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className="btn btn-ghost border-transparent p-2 text-error">
-      <Trash2 size={16} />
+    <button type="button" onClick={onClick} aria-label={label} className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:text-error">
+      <Trash2 size={16} strokeWidth={1.5} />
     </button>
   );
 }
@@ -48,21 +45,18 @@ export default function ProfilePage() {
   const [pet, setPet] = useState<{ name: string; type: PetType; size: PetSize }>({ name: "", type: "dog", size: "M" });
 
   return (
-    <>
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-10 md:gap-14">
       <div>
-        <h1 className="text-2xl font-bold md:text-3xl">{t("profile")}</h1>
-        <p className="mt-2 flex items-start gap-2 text-sm text-muted">
-          <ShieldCheck size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-          {user ? t("accountSynced") : t("profileHint")}
-        </p>
+        <h1 className="page-title">{t("profile")}</h1>
+        <p className="mt-3 text-muted">{user ? t("accountSynced") : t("profileHint")}</p>
       </div>
 
       {ready && (
-        <div className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface-low p-4 text-sm">
+        <div className="flex flex-wrap items-center gap-4 rounded-card bg-surface-low p-5 text-sm">
           {user ? (
             <>
               <p className="min-w-0 flex-1">
-                {t("signedInAs")} <span className="font-semibold">{user.name}</span>{" "}
+                {t("signedInAs")} <span className="font-medium">{user.name}</span>{" "}
                 <span className="break-all text-muted">({user.email})</span>
               </p>
               <button type="button" className="btn btn-ghost" onClick={() => signOut()}>{t("signOut")}</button>
@@ -76,13 +70,13 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <Section icon={<Ruler size={20} />} title={t("mySizes")}>
+      <Section title={t("mySizes")}>
         <div className="grid gap-3 sm:grid-cols-3">
           {(["shirt", "pants", "shoes"] as const).map((key) => (
-            <label key={key} className="text-sm">
+            <label key={key} className="text-[13px] text-muted">
               {t(`${key === "shoes" ? "shoe" : key}Size`)}
               <select
-                className="field mt-1"
+                className="field mt-1.5 text-ink"
                 value={profile.sizes[key]}
                 onChange={(e) => setProfile((p) => ({ ...p, sizes: { ...p.sizes, [key]: e.target.value } }))}
               >
@@ -96,19 +90,19 @@ export default function ProfilePage() {
         </div>
       </Section>
 
-      <Section icon={<Car size={20} />} title={t("garage")}>
+      <Section title={t("garage")}>
         {profile.vehicles.length === 0 ? (
           <p className="text-sm text-muted">{t("garageEmpty")}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {profile.vehicles.map((v) => (
-              <li key={v.id} className="flex items-center gap-3 rounded-lg bg-surface-low px-3 py-2">
-                {v.type === "car" ? <Car size={18} aria-hidden="true" /> : <Bike size={18} aria-hidden="true" />}
-                <span className="font-semibold">
+              <li key={v.id} className="flex flex-wrap items-center gap-3 rounded-card bg-surface-low px-5 py-4">
+                {v.type === "car" ? <Car size={18} strokeWidth={1.5} aria-hidden="true" /> : <Bike size={18} strokeWidth={1.5} aria-hidden="true" />}
+                <span className="font-medium">
                   {v.make} {v.model}
                 </span>
                 <span className="text-sm text-muted">{v.year}</span>
-                <Link href={`/parts?v=${v.id}`} className="ml-auto text-sm font-semibold text-primary hover:underline">
+                <Link href={`/parts?v=${v.id}`} className="ml-auto text-sm text-primary hover:underline">
                   {t("compatibleParts")}
                 </Link>
                 <RemoveButton
@@ -136,12 +130,12 @@ export default function ProfilePage() {
         </button>
       </Section>
 
-      <Section icon={<Baby size={20} />} title={t("kids")}>
+      <Section title={t("kids")}>
         {profile.kids.length > 0 && (
           <ul className="flex flex-col gap-2">
             {profile.kids.map((k) => (
-              <li key={k.id} className="flex items-center gap-3 rounded-lg bg-surface-low px-3 py-2">
-                <span className="font-semibold">{k.name}</span>
+              <li key={k.id} className="flex flex-wrap items-center gap-3 rounded-card bg-surface-low px-5 py-4">
+                <span className="font-medium">{k.name}</span>
                 <span className="text-sm text-muted">
                   {t("kidShoe")}: {k.shoeSize}
                 </span>
@@ -153,13 +147,13 @@ export default function ProfilePage() {
           </ul>
         )}
         <div className="grid grid-cols-2 gap-3 md:max-w-md">
-          <label className="text-sm">
+          <label className="text-[13px] text-muted">
             {t("kidName")}
-            <input className="field mt-1" value={kid.name} onChange={(e) => setKid({ ...kid, name: e.target.value })} />
+            <input className="field mt-1.5 text-ink" value={kid.name} onChange={(e) => setKid({ ...kid, name: e.target.value })} />
           </label>
-          <label className="text-sm">
+          <label className="text-[13px] text-muted">
             {t("kidShoe")}
-            <select className="field mt-1" value={kid.shoeSize} onChange={(e) => setKid({ ...kid, shoeSize: e.target.value })}>
+            <select className="field mt-1.5 text-ink" value={kid.shoeSize} onChange={(e) => setKid({ ...kid, shoeSize: e.target.value })}>
               <option value="">—</option>
               {kidShoeOptions.map((s) => (
                 <option key={s}>{s}</option>
@@ -180,13 +174,13 @@ export default function ProfilePage() {
         </button>
       </Section>
 
-      <Section icon={<Dog size={20} />} title={t("pets")}>
+      <Section title={t("pets")}>
         {profile.pets.length > 0 && (
           <ul className="flex flex-col gap-2">
             {profile.pets.map((x) => (
-              <li key={x.id} className="flex items-center gap-3 rounded-lg bg-surface-low px-3 py-2">
-                {x.type === "dog" ? <Dog size={18} aria-hidden="true" /> : <Cat size={18} aria-hidden="true" />}
-                <span className="font-semibold">{x.name}</span>
+              <li key={x.id} className="flex flex-wrap items-center gap-3 rounded-card bg-surface-low px-5 py-4">
+                {x.type === "dog" ? <Dog size={18} strokeWidth={1.5} aria-hidden="true" /> : <Cat size={18} strokeWidth={1.5} aria-hidden="true" />}
+                <span className="font-medium">{x.name}</span>
                 <span className="text-sm text-muted">
                   {t(x.type)} · {x.size}
                 </span>
@@ -198,20 +192,20 @@ export default function ProfilePage() {
           </ul>
         )}
         <div className="grid grid-cols-3 gap-3 md:max-w-xl">
-          <label className="text-sm">
+          <label className="text-[13px] text-muted">
             {t("kidName")}
-            <input className="field mt-1" value={pet.name} onChange={(e) => setPet({ ...pet, name: e.target.value })} />
+            <input className="field mt-1.5 text-ink" value={pet.name} onChange={(e) => setPet({ ...pet, name: e.target.value })} />
           </label>
-          <label className="text-sm">
+          <label className="text-[13px] text-muted">
             {t("dog")} / {t("cat")}
-            <select className="field mt-1" value={pet.type} onChange={(e) => setPet({ ...pet, type: e.target.value as PetType })}>
+            <select className="field mt-1.5 text-ink" value={pet.type} onChange={(e) => setPet({ ...pet, type: e.target.value as PetType })}>
               <option value="dog">{t("dog")}</option>
               <option value="cat">{t("cat")}</option>
             </select>
           </label>
-          <label className="text-sm">
+          <label className="text-[13px] text-muted">
             {t("petSize")}
-            <select className="field mt-1" value={pet.size} onChange={(e) => setPet({ ...pet, size: e.target.value as PetSize })}>
+            <select className="field mt-1.5 text-ink" value={pet.size} onChange={(e) => setPet({ ...pet, size: e.target.value as PetSize })}>
               <option>S</option>
               <option>M</option>
               <option>L</option>
@@ -231,9 +225,9 @@ export default function ProfilePage() {
         </button>
       </Section>
 
-      <Link href="/orders" className="self-start font-semibold text-primary hover:underline">
-        {t("myOrders")} →
+      <Link href="/orders" className="self-start border-t border-line pt-10 font-medium text-primary hover:underline">
+        {t("myOrders")}
       </Link>
-    </>
+    </div>
   );
 }

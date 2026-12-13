@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="ka"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GabuShop — მთავარი</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#00534F',
+        'light-primary': '#00534F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F5F5F5',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#111111',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5F5F5',
+        'light-on-secondary-container': '#111111',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#00534F',
+        'light-on-success': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EFEFEF',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#5E5E5E',
+        'light-outline': '#737373',
+        'light-outline-variant': '#E5E5E5',
+        'dark-primary': '#91D2CD',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#1E2222',
+        'dark-on-primary-container': '#F5F5F5',
+        'dark-secondary': '#F5F5F5',
+        'dark-on-secondary': '#111111',
+        'dark-secondary-container': '#1E2222',
+        'dark-on-secondary-container': '#F5F5F5',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-success': '#91D2CD',
+        'dark-on-success': '#003734',
+        'dark-background': '#111111',
+        'dark-on-background': '#F5F5F5',
+        'dark-surface': '#111111',
+        'dark-surface-container-lowest': '#161616',
+        'dark-surface-container-low': '#1C1C1C',
+        'dark-surface-container': '#242424',
+        'dark-surface-container-high': '#2E2E2E',
+        'dark-on-surface': '#F5F5F5',
+        'dark-on-surface-variant': '#A3A3A3',
+        'dark-outline': '#737373',
+        'dark-outline-variant': '#2A2A2A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Georgian"', 'sans-serif'],
+        'headline': ['"Noto Sans Georgian"', 'sans-serif'],
+        'title': ['"Noto Sans Georgian"', 'sans-serif'],
+        'body': ['"Noto Sans Georgian"', 'sans-serif'],
+        'label': ['"Noto Sans Georgian"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '74px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '50px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 250; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Slim Single-Row Header -->
+  <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface">
+    <div class="max-w-[1440px] mx-auto px-12 h-20 flex items-center justify-between gap-8">
+      <a href="#" class="shrink-0">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-tight">GabuShop</span>
+      </a>
+
+      <nav class="flex items-center gap-8">
+        <button type="button" onclick="document.getElementById(&#39;mega-menu&#39;).hidden = !document.getElementById(&#39;mega-menu&#39;).hidden" class="text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">კატეგორიები</span>
+        </button>
+        <a href="#" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change font-label text-label-md" data-design-text-token="label-md">კატალოგი</a>
+        <a href="#" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change font-label text-label-md" data-design-text-token="label-md">ნაწილების ძებნა</a>
+        <a href="#" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change font-label text-label-md" data-design-text-token="label-md">ჩემი პროფილი</a>
+      </nav>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center gap-1.5 font-body text-body-sm" data-design-text-token="body-sm">
+          <button type="button" class="text-light-on-surface dark:text-dark-on-surface font-label text-label-md">ქარ</button>
+          <span>/</span>
+          <button type="button" class="hover:text-light-on-surface">Рус</button>
+          <span>/</span>
+          <button type="button" class="hover:text-light-on-surface">Eng</button>
+        </span>
+        <button type="button" aria-label="ძებნა" class="p-1.5 text-light-on-surface dark:text-dark-on-surface hover:opacity-60 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+        </button>
+        <button type="button" aria-label="ანგარიში" class="p-1.5 text-light-on-surface dark:text-dark-on-surface hover:opacity-60 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+        </button>
+        <button type="button" aria-label="კალათა" class="p-1.5 text-light-on-surface dark:text-dark-on-surface hover:opacity-60 transition-opacity duration-state-change flex items-center gap-1">
+          <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean Full-Width Category Menu (Opens on click) -->
+    <div id="mega-menu" hidden class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-12 py-10 grid grid-cols-4 gap-8">
+        <a href="#" class="font-title text-title-md hover:text-light-primary" data-design-text-token="title-md">ტანსაცმელი და ფეხსაცმელი</a>
+        <a href="#" class="font-title text-title-md hover:text-light-primary" data-design-text-token="title-md">ელექტრონიკა</a>
+        <a href="#" class="font-title text-title-md hover:text-light-primary" data-design-text-token="title-md">ავტონაწილები</a>
+        <a href="#" class="font-title text-title-md hover:text-light-primary" data-design-text-token="title-md">მოტო ნაწილები</a>
+        <a href="#" class="font-title text-title-md hover:text-light-primary" data-design-text-token="title-md">საბავშვო</a>
+        <a href="#" class="font-title text-title-md hover:text-light-primary" data-design-text-token="title-md">ცხოველებისთვის</a>
+        <a href="#" class="font-title text-title-md hover:text-light-primary" data-design-text-token="title-md">სახლი და ბაღი</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-12 py-12 flex flex-col gap-24">
+
+    <!-- Full-Width Hero -->
+    <section class="flex flex-col gap-10">
+      <div class="rounded-lg overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low h-[520px]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpcqFX70FnMFWSuFuyqyrP53puAVYk5zyzzUnjaymLVfyhwi6veDR8aZMiyyJ8-POqP-XhMfFVCGHzmdAabI_Mc7dwjEHY3podDN6I6SqRDISlzEKEdhF6HMx_zo9cx_mJxILTbjpbEkRacNwLNQPVyIst2GNsmcFjzuOIgpFrXu7AxzN8Oq7d6VPyqs7elDy2MUrQqGzUxAvWOxs3sCXxluNIOEGMahCdmoQnpKq0Bxion4-9a9yB53Tqpl5JCg" alt="GabuShop პერსონალური შოპინგი" class="w-full h-full object-cover">
+      </div>
+      <div class="max-w-3xl flex flex-col items-start gap-6">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          მხოლოდ ის, რაც ზუსტად გერგება.
+        </h1>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-8 py-3.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">პროფილის შევსება</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7 Categories as Large Photo Tiles -->
+    <section class="flex flex-col gap-8">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">კატეგორიები</h2>
+      <div class="grid grid-cols-7 gap-5">
+        <a href="#" class="group flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCbmFs7bt7H_Y5idD1SuBO3PnekDze4ujy_RJSP9jVfiY2-YB0SsylCxoprhxgxLsFI9UPNmlhk5Bh3fEAI3V-9njN52DuqmoFatFNZUwZ6M6pXsdXbcY19SobqPSi3UEEcwgJDHboUz8pRf3ET4k1ZodqVd2EcTBoO3gGFiyb0zq1ho72ix9NIi3hjHIm4Ch6iRiorxs3ZK7WOjBHbR7O4jlwrjvG9N6Z9eOBCaWWjrx2iekRWr6jcUg" alt="ტანსაცმელი" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">ტანსაცმელი და ფეხსაცმელი</span>
+        </a>
+        <a href="#" class="group flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZTv5cPyowlg7AoHcUwTiQ8L4ILzNve9Q7dHecX_T5muZDzHPPEVFsST7EGC0AGpHYIS8jvqIMzKdzgZzYrfG7yoLzmhQVKzgKcb2iOR26lSVV-NX5AQsxI_5Na3pc_e06LVRO61BsNQEOW049eE9tGVjRQ26Vd9mWKYVOicaurSNZD5zVuxOCis5R_9d2GdYomfAA0KgRduwKoq-g1vyk7WyhHogf8G1Dxpdi3Q8-OAX__Gz0vgyxLsKvoBQ" alt="ელექტრონიკა" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">ელექტრონიკა</span>
+        </a>
+        <a href="#" class="group flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4bzZe7V5Zg0tQerWDjI8hP-XLJqhSEDDLxYIHUe6Rqcqgb-MD5-EFGCFJmv1fwkpr3jaroNgZat7JyGOJFO68_pl2eT05lGvs56Gp2qF6qEhs_AFPbwFxBxHaqzWrFFT8UjxHXhGWAcy5yV4BrijPtQPlNokULiLmO3OhOOOlJNVNAiTXjWPehNPFVZmW2Vuyd2bjnYHZlTRtZal4PX_VypQuBiJEfs3-Du7ijr2qGrT9NEyGaSMtX0CXQwed" alt="ავტონაწილები" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">ავტონაწილები</span>
+        </a>
+        <a href="#" class="group flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVLddQn--gLNEoNKuhElyK11g9M-9a-k-aMTTght0cl31_SAHvE_gbAoPgLPzk5wKkReA4rlSX6Ufk35FdoWTlxbseXi4sv4KZJcHy_hPS5_wntEscV5vvVZfrVgs5yR7s7gKqGcXUjWafhgKSg20JDRcAyh6YmYDC6Ny_CLVbzG5bR7U9hY12y1IwLrPV6Utss9TDHeNoJ-xC-F7Nqsg1RueD_X94wuucUaUrjXDRdOTL0TMjkYvl" alt="მოტო ნაწილები" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">მოტო ნაწილები</span>
+        </a>
+        <a href="#" class="group flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDl5CzpK2Bt2w3wQCwKIJViWD8yKXmRx1bnO5Ny5LYeMCQQD221k_1KZTCBZnxvxiLPXBRbG31Jzgj-R-Cu2v39z_IIBwh_zAPl21inbm2zIRrTpE5WgwpJT3gzCOroz5IvCC-nxLzK4bjXD91qI_nvT5V0Cf96-ioOVCYv5zH1zknMUSe8N3Nt8KJ72Cj_exwlGu0_8XwC63r6wNm7_aC1eu3SjjqrhLhL8G_caUIK7tNdBaqwKoZZokHu" alt="საბავშვო" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">საბავშვო</span>
+        </a>
+        <a href="#" class="group flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_GJxorqeNPKziU5Q_RsLTTnbbDvVdE6D8k956faZp2xUGO9qWPrU0InELeNOf1oY3sXBWYq0w_PuRuXdMY6c0hov8huvldoXJRZeNP_Ypy6v25a3_kliMfZMWozbn5i_ftGuDDIZa5koJrYPg9MCs2CTGjRxxGMbS9tWKjpAThqHu_Wmls-gP66kiW3iNLXEECMxozauBgyar53EBTIKPwmBnVMqlU21dE8KSOI_Ygvb0SaI" alt="ცხოველებისთვის" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">ცხოველებისთვის</span>
+        </a>
+        <a href="#" class="group flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwNSCtgnPXbexL0UbbAxiQuy32W5kBuB2q46Ap3eOIhRuM1K0MnnuGyj0R9o7U8iJ_-tND94GBM9r79UgvFrp2ht0qAd-LbNaUSRPVT0TRy1i9gx__gl3UZjnNBnb1VAHLFPhqcqUvyeg8vbsivMWTPUyFBQyNigIgXdIdIgagEFwLlVFnVA-kLbAfFPLC1Zuyf_s3dN6UCs5A0avYfS34YQYQWY8ff8wwX4ncUMg68FDu9GS5isSLNkkwkrM" alt="სახლი" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">სახლი</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Picked For You ("შენთვის შერჩეული") Row of 4 Products -->
+    <section class="flex flex-col gap-8">
+      <div class="flex items-baseline justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">შენთვის შერჩეული</h2>
+        <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">ყველას ნახვა</a>
+      </div>
+      <div class="grid grid-cols-4 gap-8">
+        <article class="flex flex-col gap-3.5">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCbmFs7bt7H_Y5idD1SuBO3PnekDze4ujy_RJSP9jVfiY2-YB0SsylCxoprhxgxLsFI9UPNmlhk5Bh3fEAI3V-9njN52DuqmoFatFNZUwZ6M6pXsdXbcY19SobqPSi3UEEcwgJDHboUz8pRf3ET4k1ZodqVd2EcTBoO3gGFiyb0zq1ho72ix9NIi3hjHIm4Ch6iRiorxs3ZK7WOjBHbR7O4jlwrjvG9N6Z9eOBCaWWjrx2iekRWr6jcUg" alt="Columbia ქურთუკი" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">გერგება</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Columbia RainShell ქურთუკი</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">389 ₾</span>
+          </div>
+        </article>
+
+        <article class="flex flex-col gap-3.5">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4bzZe7V5Zg0tQerWDjI8hP-XLJqhSEDDLxYIHUe6Rqcqgb-MD5-EFGCFJmv1fwkpr3jaroNgZat7JyGOJFO68_pl2eT05lGvs56Gp2qF6qEhs_AFPbwFxBxHaqzWrFFT8UjxHXhGWAcy5yV4BrijPtQPlNokULiLmO3OhOOOlJNVNAiTXjWPehNPFVZmW2Vuyd2bjnYHZlTRtZal4PX_VypQuBiJEfs3-Du7ijr2qGrT9NEyGaSMtX0CXQwed" alt="Brembo სამუხრუჭე ხუნდები" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">გერგება</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Brembo სამუხრუჭე ხუნდები</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">245 ₾</span>
+          </div>
+        </article>
+
+        <article class="flex flex-col gap-3.5">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCllr8h3vedSq0tyMW0_c1Zgce3uuprAm4nywIxrmTBUv8su1k_3QWXmiCIyM60TD51aL-btiy-ap2cQ_t4FK4q9CyZjSi0WubDxDOXjWBlJAfa_OYbSyP4bmf_QXv6HWhJ8dTYVALzf01pgOd5ULxHzfUZNh20AmvC80LX3oBKfwvcuznO3J0vn3Bg93K3h2nXn0zl6F3I7RPx9p-b9IRuR47--zR4QAAZce_YhZo5JPu4ZTfwduA6ncwMtw" alt="New Balance ბოტასი" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">გერგება</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">New Balance 574 ბოტასი</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">319 ₾</span>
+          </div>
+        </article>
+
+        <article class="flex flex-col gap-3.5">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden aspect-square">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQt4-AXaKyPsJu7TyI-LjFv_LPc9vHK6aiM_ymY81iwUoXnTK7LlKpUVHO7UIBWZ1TXtl-TQppVg6PELg08WLc8-eMKPxlZlYg8L2iYbyxy3_7UJq6JsNwXP8_dn2dgTCrtf2zjKuTvfubdFSyoGE1nhsujOwTdDgRhw3tKMlCsuxJyT86spnGaXRxR0E9Bw6Lswqo8XpZxpRzFiMYOSAP57-1tDzhb4qUSXskYve1cyJQPuxGgf_ed5TLHZQ" alt="Bosch ზეთის ფილტრი" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">გერგება</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Bosch ზეთის ფილტრის ნაკრები</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">164 ₾</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="max-w-[1440px] w-full mx-auto px-12 py-16 flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+    <span data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 GabuShop</span>
+    <div class="flex items-center gap-8">
+      <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-light-on-surface">მიწოდება</a>
+      <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-light-on-surface">დაბრუნება</a>
+      <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-light-on-surface">კონტაქტი</a>
+    </div>
+  </footer>
+
+
+</body></html>

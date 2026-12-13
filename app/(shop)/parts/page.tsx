@@ -30,8 +30,8 @@ function PartsFinder() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold md:text-3xl">{t("partsTitle")}</h1>
-      <div className="flex flex-col gap-4 rounded-card border border-line bg-card p-4 md:p-6">
+      <h1 className="page-title max-w-4xl">{t("partsTitle")}</h1>
+      <div className="flex flex-col gap-5">
         <VehiclePicker value={draft} onChange={setPicked} />
         {vehicle && (
           <button
@@ -48,8 +48,8 @@ function PartsFinder() {
       {!vehicle ? (
         <p className="text-muted">{t("pickVehicle")}</p>
       ) : (
-        <section className="flex flex-col gap-4">
-          <h2 className="text-xl font-semibold">
+        <section className="flex flex-col gap-6">
+          <h2 className="text-2xl font-bold md:text-[28px]">
             {t("compatibleParts")}: {vehicle.make} {vehicle.model} {vehicle.year}
             <span className="ml-2 text-base font-normal text-muted">({parts.length})</span>
           </h2>

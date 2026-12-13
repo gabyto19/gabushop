@@ -23,8 +23,8 @@ export default function AccountPage() {
 
   if (user) {
     return (
-      <div className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-card border border-line bg-card p-6">
-        <h1 className="text-2xl font-bold">{user.name}</h1>
+      <div className="mx-auto flex w-full max-w-md flex-col gap-5 md:py-10">
+        <h1 className="text-3xl font-bold tracking-tight md:text-[40px]">{user.name}</h1>
         <p className="text-sm text-muted">
           {t("signedInAs")} <span className="font-semibold text-ink">{user.email}</span>
         </p>
@@ -43,7 +43,7 @@ export default function AccountPage() {
 
   return (
     <form
-      className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-card border border-line bg-card p-6"
+      className="mx-auto flex w-full max-w-md flex-col gap-5 md:py-10"
       onSubmit={async (e) => {
         e.preventDefault();
         const form = new FormData(e.currentTarget);
@@ -58,20 +58,20 @@ export default function AccountPage() {
         setBusy(false);
       }}
     >
-      <h1 className="text-2xl font-bold">{isRegister ? t("signUp") : t("signIn")}</h1>
+      <h1 className="text-3xl font-bold tracking-tight md:text-[40px]">{isRegister ? t("signUp") : t("signIn")}</h1>
       <p className="text-sm text-muted">{t("accountGuest")}</p>
 
       {isRegister && (
-        <label className="text-sm">
+        <label className="text-[13px] text-muted">
           {t("fullName")}
-          <input name="name" required maxLength={80} autoComplete="name" className="field mt-1" />
+          <input name="name" required maxLength={80} autoComplete="name" className="field mt-1.5 text-ink" />
         </label>
       )}
-      <label className="text-sm">
+      <label className="text-[13px] text-muted">
         {t("email")}
-        <input name="email" type="email" required autoComplete="email" className="field mt-1" />
+        <input name="email" type="email" required autoComplete="email" className="field mt-1.5 text-ink" />
       </label>
-      <label className="text-sm">
+      <label className="text-[13px] text-muted">
         {t("password")}
         <input
           name="password"
@@ -79,21 +79,21 @@ export default function AccountPage() {
           required
           minLength={isRegister ? 8 : undefined}
           autoComplete={isRegister ? "new-password" : "current-password"}
-          className="field mt-1"
+          className="field mt-1.5 text-ink"
         />
         {isRegister && <span className="mt-1 block text-xs text-muted">{t("passwordHint")}</span>}
       </label>
 
-      {error && <p role="alert" className="rounded-lg bg-error-soft p-3 text-sm text-on-error-soft">{t(errorKeys[error])}</p>}
+      {error && <p role="alert" className="text-sm text-error">{t(errorKeys[error])}</p>}
 
-      <button type="submit" className="btn py-3" disabled={busy}>
+      <button type="submit" className="btn py-4" disabled={busy}>
         {isRegister ? t("signUp") : t("signIn")}
       </button>
       <p className="text-center text-sm text-muted">
         {isRegister ? t("haveAccount") : t("noAccountYet")}{" "}
         <button
           type="button"
-          className="font-semibold text-primary underline"
+          className="font-medium text-primary hover:underline"
           onClick={() => {
             setMode(isRegister ? "login" : "register");
             setError(null);

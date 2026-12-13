@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Star } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { ProductGrid } from "@/components/ProductCard";
 import { FitBadge, Price, ProductImage, StockBadge } from "@/components/ui";
 import { useT } from "@/lib/i18n";
@@ -28,39 +28,21 @@ export function ProductView({ slug }: { slug: string }) {
 
   return (
     <>
-      <nav className="text-sm text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">{t("home")}</Link> /{" "}
-        <Link href={`/catalog?category=${category.id}`} className="hover:underline">{category.name[locale]}</Link> /{" "}
-        <span>{p.name[locale]}</span>
-      </nav>
+      <div className="grid gap-8 md:grid-cols-[1.45fr_1fr] md:gap-16">
+        <ProductImage product={p} className="w-full rounded-card text-3xl md:text-5xl" />
 
-      <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-        <ProductImage product={p} className="rounded-card text-2xl" />
-
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col md:pt-6">
           <p className="text-sm text-muted">
-            <span className="font-semibold">{p.brand}</span> ·{" "}
-            <span className="font-mono">SKU {String(p.id).padStart(5, "0")}</span>
+            <Link href={`/catalog?category=${category.id}`} className="hover:text-ink">{category.name[locale]}</Link>
+            {" · "}
+            {p.brand}
           </p>
-          <h1 className="text-2xl font-bold md:text-3xl">{p.name[locale]}</h1>
-          <p className="flex items-center gap-1 text-sm text-muted">
-            <Star size={16} className="fill-current text-primary" aria-hidden="true" />
-            {p.rating} · {p.reviews} {t("reviews")}
-          </p>
-          <Price gel={p.price} className="self-start text-3xl" />
-          <div className="flex flex-wrap items-center gap-2">
-            <StockBadge product={p} />
-            {p.stock > 0 && (
-              <span className="text-sm text-muted">
-                {p.stock} {t("pcs")}
-              </span>
-            )}
-            <FitBadge product={p} />
-          </div>
+          <h1 className="mt-3 text-[28px] font-bold tracking-tight md:text-[40px]">{p.name[locale]}</h1>
+          <Price gel={p.price} className="mt-3 self-start text-2xl font-semibold md:text-[28px]" />
 
           {p.sizes && (
-            <fieldset>
-              <legend className="mb-2 text-sm font-semibold">{t("size")}</legend>
+            <fieldset className="mt-8">
+              <legend className="mb-3 text-[13px] text-muted">{t("size")}</legend>
               <div className="flex flex-wrap gap-2">
                 {p.sizes.options.map((s) => (
                   <button
@@ -68,9 +50,7 @@ export function ProductView({ slug }: { slug: string }) {
                     type="button"
                     aria-pressed={size === s}
                     onClick={() => setPicked(s)}
-                    className={`min-w-12 rounded-lg border px-3 py-2 text-sm font-semibold ${
-                      size === s ? "border-primary bg-primary text-on-primary" : "border-line bg-card hover:border-primary"
-                    }`}
+                    className="chip min-w-12 justify-center px-4 py-3 font-medium aria-[pressed=false]:text-ink"
                   >
                     {s}
                   </button>
@@ -79,26 +59,9 @@ export function ProductView({ slug }: { slug: string }) {
             </fieldset>
           )}
 
-          {(p.fitment || p.universal) && (
-            <div className="rounded-card bg-primary-soft p-4 text-sm text-on-primary-soft">
-              <p className="font-semibold">{t("compat")}</p>
-              {p.universal ? (
-                <p className="mt-1">{t("universal")}</p>
-              ) : (
-                <ul className="mt-1 list-disc pl-5">
-                  {p.fitment!.map((f) => (
-                    <li key={f.make + f.model}>
-                      {f.make} {f.model} {f.from}–{f.to}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
-
           <button
             type="button"
-            className="btn py-3 text-base"
+            className="btn mt-8 w-full py-4 text-[15px]"
             disabled={p.stock === 0 || needsSize}
             onClick={() => {
               addToCart(p.slug, size);
@@ -106,22 +69,59 @@ export function ProductView({ slug }: { slug: string }) {
               setTimeout(() => setAdded(false), 2000);
             }}
           >
-            {needsSize ? t("chooseSize") : t("addToCart")}
+            {p.stock === 0 ? t("outOfStock") : needsSize ? t("chooseSize") : t("addToCart")}
           </button>
-          <p role="status" className="min-h-5 text-sm font-medium text-success">
-            {added && (
-              <>
+
+          <div className="mt-5 flex min-h-5 flex-col gap-2">
+            {added ? (
+              <p role="status" className="text-sm text-primary">
                 {t("added")} —{" "}
                 <Link href="/cart" className="underline">{t("cart")}</Link>
-              </>
+              </p>
+            ) : (
+              <FitBadge product={p} full />
             )}
-          </p>
+          </div>
+
+          <div className="mt-10 border-t border-line">
+            {(p.fitment || p.universal) && (
+              <details open className="group border-b border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-medium [&::-webkit-details-marker]:hidden">
+                  {t("compat")}
+                  <ChevronDown size={18} strokeWidth={1.5} className="transition-transform duration-150 group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="pb-5 text-sm text-muted">
+                  {p.universal ? (
+                    <p>{t("universal")}</p>
+                  ) : (
+                    <ul className="flex flex-col gap-1">
+                      {p.fitment!.map((f) => (
+                        <li key={f.make + f.model}>
+                          {f.make} {f.model} {f.from}–{f.to}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </details>
+            )}
+            <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-2 border-b border-line py-5 text-sm">
+              <dt className="text-muted">{t("inStock")}</dt>
+              <dd>{p.stock > 0 ? `${p.stock} ${t("pcs")}` : <StockBadge product={p} />}</dd>
+              <dt className="text-muted">{t("reviews")}</dt>
+              <dd>
+                {p.rating} · {p.reviews}
+              </dd>
+              <dt className="text-muted">SKU</dt>
+              <dd className="font-mono">{String(p.id).padStart(5, "0")}</dd>
+            </dl>
+          </div>
         </div>
       </div>
 
       {similar.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <h2 className="text-xl font-semibold">{category.name[locale]}</h2>
+        <section className="flex flex-col gap-6">
+          <h2 className="text-2xl font-bold md:text-[28px]">{category.name[locale]}</h2>
           <ProductGrid items={similar} />
         </section>
       )}

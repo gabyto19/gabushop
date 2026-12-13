@@ -15,12 +15,12 @@ const statusKeys: Record<OrderStatus, TKey> = {
   delivered: "statusDelivered",
   cancelled: "statusCancelled",
 };
-const statusStyle: Record<OrderStatus, string> = {
-  new: "bg-warning-soft text-on-warning-soft",
-  processing: "bg-primary-soft text-on-primary-soft",
-  shipped: "bg-primary-soft text-on-primary-soft",
-  delivered: "bg-success-soft text-on-success-soft",
-  cancelled: "bg-error-soft text-on-error-soft",
+const statusDot: Record<OrderStatus, string> = {
+  new: "bg-outline",
+  processing: "bg-outline",
+  shipped: "bg-primary",
+  delivered: "bg-primary",
+  cancelled: "bg-error",
 };
 
 export default function OrdersPage() {
@@ -49,17 +49,18 @@ export default function OrdersPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold md:text-3xl">{t("myOrders")}</h1>
+      <h1 className="page-title">{t("myOrders")}</h1>
       {loading ? null : orders.length === 0 ? (
         <p className="text-muted">{t("noOrders")}</p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex max-w-3xl flex-col divide-y divide-line border-y border-line">
           {orders.map((o) => (
-            <li key={o.id} className="rounded-card border border-line bg-card p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono font-semibold">{o.id}</span>
+            <li key={o.id} className="py-6">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span className="font-mono text-sm font-semibold">{o.id}</span>
                 {user && o.status && (
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusStyle[o.status]}`}>
+                  <span className="inline-flex items-center gap-2 text-sm">
+                    <span className={`h-1.5 w-1.5 rounded-full ${statusDot[o.status]}`} aria-hidden="true" />
                     {t(statusKeys[o.status])}
                   </span>
                 )}
@@ -73,9 +74,9 @@ export default function OrdersPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-2 flex justify-between border-t border-line pt-2">
-                <span>{t("total")}</span>
-                <Price gel={o.total} />
+              <div className="mt-3 flex justify-between">
+                <span className="text-sm text-muted">{t("total")}</span>
+                <Price gel={o.total} className="font-semibold" />
               </div>
             </li>
           ))}

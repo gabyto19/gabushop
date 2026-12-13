@@ -42,35 +42,43 @@ function Catalog() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold md:text-3xl">
-        {category ? categories.find((c) => c.id === category)?.name[locale] : t("catalog")}
-        <span className="ml-2 text-base font-normal text-muted">
-          {items.length} {t("results")}
-        </span>
-      </h1>
+      <div className="flex flex-col gap-6 md:gap-8">
+        <div>
+          <h1 className="page-title">
+            {category ? categories.find((c) => c.id === category)?.name[locale] : t("catalog")}
+          </h1>
+          <p className="mt-1 text-sm text-muted">
+            {items.length} {t("results")}
+          </p>
+        </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-card p-3">
-        <select className="field w-auto" value={category} onChange={(e) => set("category", e.target.value)} aria-label={t("allCategories")}>
-          <option value="">{t("allCategories")}</option>
+        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+          <button type="button" className="chip" aria-pressed={!category} onClick={() => set("category", "")}>
+            {t("all")}
+          </button>
+          <button type="button" className="chip" aria-pressed={onlyFits} onClick={() => set("fits", onlyFits ? "" : "1")}>
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+            {t("onlyFits")}
+          </button>
+          <button type="button" className="chip" aria-pressed={inStock} onClick={() => set("stock", inStock ? "" : "1")}>
+            {t("onlyInStock")}
+          </button>
           {categories.map((c) => (
-            <option key={c.id} value={c.id}>
+            <button key={c.id} type="button" className="chip" aria-pressed={category === c.id} onClick={() => set("category", category === c.id ? "" : c.id)}>
               {c.name[locale]}
-            </option>
+            </button>
           ))}
-        </select>
-        <select className="field w-auto" value={sort} onChange={(e) => set("sort", e.target.value === "pop" ? "" : e.target.value)} aria-label={t("sort")}>
-          <option value="pop">{t("sortPop")}</option>
-          <option value="asc">{t("sortPriceAsc")}</option>
-          <option value="desc">{t("sortPriceDesc")}</option>
-        </select>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={inStock} onChange={(e) => set("stock", e.target.checked ? "1" : "")} className="h-4 w-4 accent-primary" />
-          {t("onlyInStock")}
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={onlyFits} onChange={(e) => set("fits", e.target.checked ? "1" : "")} className="h-4 w-4 accent-primary" />
-          {t("onlyFits")}
-        </label>
+          <select
+            className="chip cursor-pointer md:ml-auto"
+            value={sort}
+            onChange={(e) => set("sort", e.target.value === "pop" ? "" : e.target.value)}
+            aria-label={t("sort")}
+          >
+            <option value="pop">{t("sortPop")}</option>
+            <option value="asc">{t("sortPriceAsc")}</option>
+            <option value="desc">{t("sortPriceDesc")}</option>
+          </select>
+        </div>
       </div>
 
       {items.length ? <ProductGrid items={items} /> : <p className="text-muted">{t("nothingFound")}</p>}
