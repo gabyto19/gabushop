@@ -107,7 +107,7 @@ export default function ProfilePage() {
                 <span className="font-semibold">
                   {v.make} {v.model}
                 </span>
-                <span className="font-mono text-sm text-muted">{v.year}</span>
+                <span className="text-sm text-muted">{v.year}</span>
                 <Link href={`/parts?v=${v.id}`} className="ml-auto text-sm font-semibold text-primary hover:underline">
                   {t("compatibleParts")}
                 </Link>

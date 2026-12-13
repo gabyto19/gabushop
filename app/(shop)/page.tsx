@@ -29,15 +29,15 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {categories.map((c) => (
           <Link
             key={c.id}
             href={`/catalog?category=${c.id}`}
-            className="flex items-center gap-3 rounded-card border border-line bg-card p-3 text-sm font-semibold hover:border-primary"
+            className="flex items-center gap-2 rounded-card border border-line bg-card p-3 text-[13px] font-semibold hover:border-primary sm:gap-3 sm:text-sm"
           >
-            <span className="h-8 w-8 shrink-0 rounded-full" style={{ background: c.color }} aria-hidden="true" />
-            {c.name[locale]}
+            <span className="h-6 w-6 shrink-0 rounded-full sm:h-8 sm:w-8" style={{ background: c.color }} aria-hidden="true" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{c.name[locale]}</span>
           </Link>
         ))}
       </section>

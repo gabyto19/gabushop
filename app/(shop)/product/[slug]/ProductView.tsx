@@ -38,8 +38,9 @@ export function ProductView({ slug }: { slug: string }) {
         <ProductImage product={p} className="rounded-card text-2xl" />
 
         <div className="flex flex-col gap-4">
-          <p className="font-mono text-sm text-muted">
-            {p.brand} · SKU {String(p.id).padStart(5, "0")}
+          <p className="text-sm text-muted">
+            <span className="font-semibold">{p.brand}</span> ·{" "}
+            <span className="font-mono">SKU {String(p.id).padStart(5, "0")}</span>
           </p>
           <h1 className="text-2xl font-bold md:text-3xl">{p.name[locale]}</h1>
           <p className="flex items-center gap-1 text-sm text-muted">

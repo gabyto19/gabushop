@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/noto-sans": "^5.3.0",
     "@fontsource/noto-sans-georgian": "^5.3.0",
     "@vercel/blob": "^2.9.0",

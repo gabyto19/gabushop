@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Link href={href} className="block overflow-hidden rounded-lg">
         <ProductImage product={product} />
       </Link>
-      <p className="mt-3 font-mono text-xs text-muted">{product.brand}</p>
+      <p className="mt-3 text-xs font-semibold text-muted">{product.brand}</p>
       <Link href={href} className="mt-1 text-sm font-semibold leading-snug hover:text-primary md:text-base">
         {product.name[locale]}
       </Link>
