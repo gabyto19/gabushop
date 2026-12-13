@@ -61,3 +61,28 @@ export async function removeKey(key: string): Promise<void> {
   if (useBlob) await del(key);
   else await fs.rm(path.join(LOCAL_DIR, key), { force: true });
 }
+
+// Binary files (uploaded product photos) live in the same store as the JSON documents.
+
+export async function readBytes(key: string): Promise<Uint8Array | null> {
+  if (useBlob) {
+    const res = await get(key, { access: "private" });
+    if (!res || res.statusCode !== 200) return null;
+    return new Uint8Array(await new Response(res.stream).arrayBuffer());
+  }
+  try {
+    return await fs.readFile(path.join(LOCAL_DIR, key));
+  } catch {
+    return null;
+  }
+}
+
+export async function writeBytes(key: string, data: Uint8Array, contentType: string): Promise<void> {
+  if (useBlob) {
+    await put(key, Buffer.from(data), { access: "private", addRandomSuffix: false, contentType });
+    return;
+  }
+  const file = path.join(LOCAL_DIR, key);
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(file, data);
+}

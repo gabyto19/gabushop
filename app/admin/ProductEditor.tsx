@@ -80,6 +80,25 @@ function toPayload(d: Draft, original?: Product) {
   };
 }
 
+const PHOTO_MAX_SIDE = 1200;
+
+/** Shrinks any picture the browser can open to a JPEG of at most 1200px, so uploads stay small. */
+async function toJpeg(file: File): Promise<Blob> {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#ffffff"; // transparent PNG areas become white, not black
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error())), "image/jpeg", 0.85),
+  );
+}
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1 text-sm">
@@ -102,9 +121,29 @@ export function ProductEditor({
   const [d, setD] = useState(() => toDraft(product));
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setD((prev) => ({ ...prev, [key]: value }));
   const isVehicle = d.category === "car-parts" || d.category === "moto";
   const isPet = d.category === "pets";
+
+  async function upload(file: File) {
+    setUploading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/images", {
+        method: "POST",
+        headers: { "Content-Type": "image/jpeg" },
+        body: await toJpeg(file),
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !body?.url) throw new Error(body?.error);
+      set("image", body.url);
+    } catch (err) {
+      setError((err instanceof Error && err.message) || "ფოტოს ატვირთვა ვერ მოხერხდა. სცადეთ სხვა ფაილი.");
+    } finally {
+      setUploading(false);
+    }
+  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -160,9 +199,47 @@ export function ProductEditor({
         <Field label="ბმულის სახელი (slug)" hint="მაგ. led-desk-lamp. ცარიელი = ინგლისური სახელიდან">
           <input className="field font-mono" value={d.slug} placeholder={slugify(d.en)} onChange={(e) => set("slug", e.target.value)} />
         </Field>
-        <Field label="ფოტოს ბმული" hint="https://... ცარიელი = ფერადი ბარათი ბრენდის სახელით">
-          <input className="field" value={d.image} onChange={(e) => set("image", e.target.value)} />
-        </Field>
+      </div>
+
+      <div className="flex flex-col gap-2 text-sm">
+        <span className="font-semibold">ფოტო</span>
+        <div className="flex flex-wrap items-center gap-4">
+          {d.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={d.image} alt="" className="h-28 w-28 rounded-card bg-surface-low object-cover" />
+          ) : (
+            <div className="flex h-28 w-28 items-center justify-center rounded-card bg-surface-low text-xs text-muted">ფოტო არ არის</div>
+          )}
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <div className="flex flex-wrap gap-2">
+              <label className={`btn btn-ghost cursor-pointer ${uploading ? "pointer-events-none opacity-40" : ""}`}>
+                {uploading ? "იტვირთება…" : d.image ? "ფოტოს შეცვლა" : "ფოტოს ატვირთვა"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  disabled={uploading}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = ""; // allow picking the same file again
+                    if (file) upload(file);
+                  }}
+                />
+              </label>
+              {d.image && (
+                <button type="button" className="btn btn-ghost" onClick={() => set("image", "")}>ფოტოს მოხსნა</button>
+              )}
+            </div>
+            <input
+              className="field"
+              aria-label="ფოტოს ბმული"
+              placeholder="ან ჩასვი ფოტოს ბმული: https://..."
+              value={d.image}
+              onChange={(e) => set("image", e.target.value)}
+            />
+            <span className="text-xs text-muted">აირჩიე ფოტო კომპიუტერიდან ან ტელეფონიდან. ფოტო შეინახება, როცა პროდუქტს შეინახავ.</span>
+          </div>
+        </div>
       </div>
 
       {!isVehicle && !isPet && (
@@ -226,7 +303,7 @@ export function ProductEditor({
 
       {error && <p role="alert" className="rounded-lg bg-error-soft p-3 text-sm text-on-error-soft">{error}</p>}
       <div className="flex gap-2">
-        <button type="submit" className="btn" disabled={busy}>შენახვა</button>
+        <button type="submit" className="btn" disabled={busy || uploading}>შენახვა</button>
         <button type="button" className="btn btn-ghost" onClick={onCancel}>გაუქმება</button>
       </div>
     </form>

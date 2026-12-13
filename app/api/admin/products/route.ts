@@ -25,8 +25,8 @@ function parseProduct(raw: Record<string, unknown>): Omit<Product, "id"> | strin
   if (!(price > 0)) return "ფასი უნდა იყოს დადებითი რიცხვი";
   if (!Number.isInteger(stock) || stock < 0) return "მარაგი უნდა იყოს მთელი რიცხვი (0 ან მეტი)";
   const image = text(raw.image, 500);
-  // Either an external https link or a photo bundled with the site (/products/...).
-  if (image && !/^(https:\/\/|\/products\/[\w.-]+$)/.test(image)) return "ფოტოს ბმული უნდა იწყებოდეს https://-ით";
+  // An external https link, a photo bundled with the site, or one uploaded in the admin panel.
+  if (image && !/^(https:\/\/|\/products\/[\w.-]+$|\/api\/images\/[0-9a-f]{24}\.jpg$)/.test(image)) return "ფოტოს ბმული უნდა იწყებოდეს https://-ით";
 
   const product: Omit<Product, "id"> = {
     slug,
