@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 import { categories } from "@/lib/categories";
+import { productImages } from "@/lib/products";
 import type { PetSize, Product, SizeType } from "@/lib/types";
 
 // Form state: everything as strings so inputs stay controlled.
@@ -14,7 +16,7 @@ interface Draft {
   category: string;
   price: string;
   stock: string;
-  image: string;
+  images: string[];
   sizeType: SizeType;
   sizeOptions: string;
   universal: boolean;
@@ -40,7 +42,7 @@ function toDraft(p?: Product): Draft {
     category: p?.category ?? categories[0].id,
     price: p ? String(p.price) : "",
     stock: p ? String(p.stock) : "0",
-    image: p?.image ?? "",
+    images: p ? productImages(p) : [],
     sizeType: p?.sizes?.type ?? "shirt",
     sizeOptions: p?.sizes?.options.join(", ") ?? "",
     universal: Boolean(p?.universal),
@@ -65,7 +67,7 @@ function toPayload(d: Draft, original?: Product) {
     category: d.category,
     price: Number(d.price),
     stock: Number(d.stock),
-    image: d.image,
+    images: d.images,
     sizes: !isVehicle && d.category !== "pets"
       ? { type: d.sizeType, options: d.sizeOptions.split(",").map((s) => s.trim()).filter(Boolean) }
       : undefined,
@@ -81,6 +83,7 @@ function toPayload(d: Draft, original?: Product) {
 }
 
 const PHOTO_MAX_SIDE = 1200;
+const MAX_IMAGES = 8; // same limit as the server
 
 /** Shrinks any picture the browser can open to a JPEG of at most 1200px, so uploads stay small. */
 async function toJpeg(file: File): Promise<Blob> {
@@ -122,27 +125,47 @@ export function ProductEditor({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [link, setLink] = useState("");
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setD((prev) => ({ ...prev, [key]: value }));
   const isVehicle = d.category === "car-parts" || d.category === "moto";
   const isPet = d.category === "pets";
 
-  async function upload(file: File) {
+  const full = d.images.length >= MAX_IMAGES;
+
+  function addImages(urls: string[]) {
+    setD((prev) => ({ ...prev, images: [...new Set([...prev.images, ...urls])].slice(0, MAX_IMAGES) }));
+  }
+
+  function addLink() {
+    const url = link.trim();
+    if (!url) return;
+    addImages([url]);
+    setLink("");
+  }
+
+  async function upload(files: File[]) {
     setUploading(true);
     setError("");
-    try {
-      const res = await fetch("/api/admin/images", {
-        method: "POST",
-        headers: { "Content-Type": "image/jpeg" },
-        body: await toJpeg(file),
-      });
-      const body = await res.json().catch(() => null);
-      if (!res.ok || !body?.url) throw new Error(body?.error);
-      set("image", body.url);
-    } catch (err) {
-      setError((err instanceof Error && err.message) || "ფოტოს ატვირთვა ვერ მოხერხდა. სცადეთ სხვა ფაილი.");
-    } finally {
-      setUploading(false);
+    const room = MAX_IMAGES - d.images.length;
+    let failed = 0;
+    // One at a time, so the photos keep the order they were picked in.
+    for (const file of files.slice(0, room)) {
+      try {
+        const res = await fetch("/api/admin/images", {
+          method: "POST",
+          headers: { "Content-Type": "image/jpeg" },
+          body: await toJpeg(file),
+        });
+        const body = await res.json().catch(() => null);
+        if (!res.ok || !body?.url) throw new Error();
+        addImages([body.url]);
+      } catch {
+        failed++;
+      }
     }
+    if (failed) setError(`${failed} ფოტოს ატვირთვა ვერ მოხერხდა. სცადეთ სხვა ფაილი.`);
+    else if (files.length > room) setError(`ერთ პროდუქტზე მაქსიმუმ ${MAX_IMAGES} ფოტო შეიძლება; დანარჩენი არ აიტვირთა.`);
+    setUploading(false);
   }
 
   async function save(e: React.FormEvent) {
@@ -201,45 +224,78 @@ export function ProductEditor({
         </Field>
       </div>
 
-      <div className="flex flex-col gap-2 text-sm">
-        <span className="font-semibold">ფოტო</span>
-        <div className="flex flex-wrap items-center gap-4">
-          {d.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={d.image} alt="" className="h-28 w-28 rounded-card bg-surface-low object-cover" />
-          ) : (
-            <div className="flex h-28 w-28 items-center justify-center rounded-card bg-surface-low text-xs text-muted">ფოტო არ არის</div>
-          )}
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <div className="flex flex-wrap gap-2">
-              <label className={`btn btn-ghost cursor-pointer ${uploading ? "pointer-events-none opacity-40" : ""}`}>
-                {uploading ? "იტვირთება…" : d.image ? "ფოტოს შეცვლა" : "ფოტოს ატვირთვა"}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                  disabled={uploading}
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    e.target.value = ""; // allow picking the same file again
-                    if (file) upload(file);
-                  }}
-                />
-              </label>
-              {d.image && (
-                <button type="button" className="btn btn-ghost" onClick={() => set("image", "")}>ფოტოს მოხსნა</button>
-              )}
-            </div>
+      <div className="flex flex-col gap-3 text-sm">
+        <span className="font-semibold">
+          ფოტოები ({d.images.length}/{MAX_IMAGES})
+        </span>
+        {d.images.length > 0 && (
+          <ul className="flex flex-wrap gap-3">
+            {d.images.map((src, index) => (
+              <li key={src} className="flex w-32 flex-col gap-1">
+                <div className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`ფოტო ${index + 1}`} className="h-32 w-32 rounded-card bg-surface-low object-cover" />
+                  {index === 0 && (
+                    <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-on-primary">მთავარი</span>
+                  )}
+                </div>
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    className="text-xs text-primary hover:underline disabled:invisible"
+                    disabled={index === 0}
+                    onClick={() => set("images", [src, ...d.images.filter((x) => x !== src)])}
+                  >
+                    მთავარად დაყენება
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`ფოტო ${index + 1}-ის წაშლა`}
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:text-error"
+                    onClick={() => set("images", d.images.filter((x) => x !== src))}
+                  >
+                    <Trash2 size={15} strokeWidth={1.5} aria-hidden="true" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {!full && (
+          <div className="flex flex-wrap items-center gap-2">
+            <label className={`btn btn-ghost cursor-pointer ${uploading ? "pointer-events-none opacity-40" : ""}`}>
+              {uploading ? "იტვირთება…" : "ფოტოების ატვირთვა"}
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="sr-only"
+                disabled={uploading}
+                onChange={(e) => {
+                  const files = [...(e.target.files ?? [])];
+                  e.target.value = ""; // allow picking the same files again
+                  if (files.length) upload(files);
+                }}
+              />
+            </label>
             <input
-              className="field"
+              className="field min-w-0 flex-1"
               aria-label="ფოტოს ბმული"
               placeholder="ან ჩასვი ფოტოს ბმული: https://..."
-              value={d.image}
-              onChange={(e) => set("image", e.target.value)}
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter") return;
+                e.preventDefault(); // Enter adds the link instead of saving the product
+                addLink();
+              }}
             />
-            <span className="text-xs text-muted">აირჩიე ფოტო კომპიუტერიდან ან ტელეფონიდან. ფოტო შეინახება, როცა პროდუქტს შეინახავ.</span>
+            <button type="button" className="btn btn-ghost" disabled={!link.trim()} onClick={addLink}>დამატება</button>
           </div>
-        </div>
+        )}
+        <span className="text-xs text-muted">
+          შეგიძლია ერთდროულად რამდენიმე ფოტო აირჩიო. პირველი ფოტო მთავარია — ის ჩანს კატალოგში. ცვლილებები შეინახება, როცა პროდუქტს შეინახავ.
+        </span>
       </div>
 
       {!isVehicle && !isPet && (

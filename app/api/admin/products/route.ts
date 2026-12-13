@@ -5,6 +5,7 @@ import type { Fitment, PetSize, Product, SizeType } from "@/lib/types";
 
 const SIZE_TYPES: SizeType[] = ["shirt", "pants", "shoes", "kidShoes"];
 const PET_SIZES: PetSize[] = ["S", "M", "L"];
+const MAX_IMAGES = 8;
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : NaN);
@@ -24,9 +25,14 @@ function parseProduct(raw: Record<string, unknown>): Omit<Product, "id"> | strin
   const stock = num(raw.stock);
   if (!(price > 0)) return "ფასი უნდა იყოს დადებითი რიცხვი";
   if (!Number.isInteger(stock) || stock < 0) return "მარაგი უნდა იყოს მთელი რიცხვი (0 ან მეტი)";
-  const image = text(raw.image, 500);
-  // An external https link, a photo bundled with the site, or one uploaded in the admin panel.
-  if (image && !/^(https:\/\/|\/products\/[\w.-]+$|\/api\/images\/[0-9a-f]{24}\.jpg$)/.test(image)) return "ფოტოს ბმული უნდა იწყებოდეს https://-ით";
+  // Photos in gallery order; a lone `image` is accepted for older clients.
+  const rawImages: unknown[] = Array.isArray(raw.images) ? raw.images : [raw.image];
+  const images = [...new Set(rawImages.map((i) => text(i, 500)).filter(Boolean))];
+  if (images.length > MAX_IMAGES) return `ერთ პროდუქტზე მაქსიმუმ ${MAX_IMAGES} ფოტო შეიძლება`;
+  // Each one is an external https link, a photo bundled with the site, or one uploaded in the admin panel.
+  if (images.some((i) => !/^(https:\/\/|\/products\/[\w.-]+$|\/api\/images\/[0-9a-f]{24}\.jpg$)/.test(i))) {
+    return "ფოტოს ბმული უნდა იწყებოდეს https://-ით";
+  }
 
   const product: Omit<Product, "id"> = {
     slug,
@@ -39,7 +45,10 @@ function parseProduct(raw: Record<string, unknown>): Omit<Product, "id"> | strin
     // Missing translations fall back to the Georgian name.
     name: { ka, ru: text(names.ru, 160) || ka, en: text(names.en, 160) || ka },
   };
-  if (image) product.image = image;
+  if (images.length) {
+    product.image = images[0];
+    product.images = images;
+  }
 
   const sizes = raw.sizes as { type?: unknown; options?: unknown } | undefined;
   if (sizes && Array.isArray(sizes.options)) {

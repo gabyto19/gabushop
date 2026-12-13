@@ -30,7 +30,8 @@ export interface Product {
   rating: number;
   reviews: number;
   name: Localized;
-  image?: string; // photo URL; a colored placeholder is shown without one
+  image?: string; // main photo URL (the first of `images`); a placeholder tile is shown without one
+  images?: string[]; // all photos in gallery order; older products may have only `image`
   sizes?: { type: SizeType; options: string[] };
   fitment?: Fitment[];
   universal?: boolean;

@@ -69,3 +69,8 @@ export function preferredSize(p: Product, profile: Profile): string | undefined 
     p.sizes.type === "kidShoes" ? profile.kids.map((k) => k.shoeSize) : [profile.sizes[p.sizes.type]];
   return wanted.find((s) => p.sizes!.options.includes(s));
 }
+
+/** All photos of a product in gallery order (products saved before galleries have only `image`). */
+export function productImages(p: Product): string[] {
+  return p.images?.length ? p.images : p.image ? [p.image] : [];
+}
