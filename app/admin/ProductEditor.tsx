@@ -161,7 +161,7 @@ export function ProductEditor({
           <input className="field font-mono" value={d.slug} placeholder={slugify(d.en)} onChange={(e) => set("slug", e.target.value)} />
         </Field>
         <Field label="ფოტოს ბმული" hint="https://... ცარიელი = ფერადი ბარათი ბრენდის სახელით">
-          <input className="field" type="url" value={d.image} onChange={(e) => set("image", e.target.value)} />
+          <input className="field" value={d.image} onChange={(e) => set("image", e.target.value)} />
         </Field>
       </div>
 
