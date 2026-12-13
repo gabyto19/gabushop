@@ -1,498 +1,522 @@
 [
- {
-  "id": 1,
-  "slug": "olive-cotton-overshirt",
-  "category": "clothing",
-  "brand": "Northline",
-  "price": 149,
-  "stock": 12,
-  "rating": 4.6,
-  "reviews": 38,
-  "name": {
-   "ka": "ზეითუნისფერი ბამბის ზედა პერანგი",
-   "ru": "Оливковая хлопковая рубашка",
-   "en": "Olive cotton overshirt"
+  {
+    "id": 1,
+    "slug": "olive-cotton-overshirt",
+    "category": "clothing",
+    "brand": "Northline",
+    "price": 149,
+    "stock": 12,
+    "rating": 4.6,
+    "reviews": 38,
+    "name": {
+      "ka": "ზეითუნისფერი ბამბის ზედა პერანგი",
+      "ru": "Оливковая хлопковая рубашка",
+      "en": "Olive cotton overshirt"
+    },
+    "sizes": {
+      "type": "shirt",
+      "options": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "image": "/products/olive-cotton-overshirt.jpg"
   },
-  "sizes": {
-   "type": "shirt",
-   "options": [
-    "S",
-    "M",
-    "L",
-    "XL"
-   ]
-  }
- },
- {
-  "id": 2,
-  "slug": "slim-chino-pants",
-  "category": "clothing",
-  "brand": "Urban Fold",
-  "price": 119,
-  "stock": 7,
-  "rating": 4.3,
-  "reviews": 21,
-  "name": {
-   "ka": "სლიმ ფიტ შარვალი",
-   "ru": "Брюки чинос слим",
-   "en": "Slim chino pants"
+  {
+    "id": 2,
+    "slug": "slim-chino-pants",
+    "category": "clothing",
+    "brand": "Urban Fold",
+    "price": 119,
+    "stock": 7,
+    "rating": 4.3,
+    "reviews": 21,
+    "name": {
+      "ka": "სლიმ ფიტ შარვალი",
+      "ru": "Брюки чинос слим",
+      "en": "Slim chino pants"
+    },
+    "sizes": {
+      "type": "pants",
+      "options": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ]
+    },
+    "image": "/products/slim-chino-pants.jpg"
   },
-  "sizes": {
-   "type": "pants",
-   "options": [
-    "30",
-    "32",
-    "34",
-    "36"
-   ]
-  }
- },
- {
-  "id": 3,
-  "slug": "leather-runners",
-  "category": "clothing",
-  "brand": "Stride",
-  "price": 225,
-  "stock": 4,
-  "rating": 4.7,
-  "reviews": 64,
-  "name": {
-   "ka": "ტყავის სპორტული ფეხსაცმელი",
-   "ru": "Кожаные кроссовки",
-   "en": "Leather runners"
+  {
+    "id": 3,
+    "slug": "leather-runners",
+    "category": "clothing",
+    "brand": "Stride",
+    "price": 225,
+    "stock": 4,
+    "rating": 4.7,
+    "reviews": 64,
+    "name": {
+      "ka": "ტყავის სპორტული ფეხსაცმელი",
+      "ru": "Кожаные кроссовки",
+      "en": "Leather runners"
+    },
+    "sizes": {
+      "type": "shoes",
+      "options": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ]
+    },
+    "image": "/products/leather-runners.jpg"
   },
-  "sizes": {
-   "type": "shoes",
-   "options": [
-    "40",
-    "41",
-    "42",
-    "43",
-    "44"
-   ]
-  }
- },
- {
-  "id": 4,
-  "slug": "wool-winter-coat",
-  "category": "clothing",
-  "brand": "Alpen",
-  "price": 389,
-  "stock": 3,
-  "rating": 4.8,
-  "reviews": 17,
-  "name": {
-   "ka": "მატყლის ზამთრის პალტო",
-   "ru": "Шерстяное зимнее пальто",
-   "en": "Wool winter coat"
+  {
+    "id": 4,
+    "slug": "wool-winter-coat",
+    "category": "clothing",
+    "brand": "Alpen",
+    "price": 389,
+    "stock": 3,
+    "rating": 4.8,
+    "reviews": 17,
+    "name": {
+      "ka": "მატყლის ზამთრის პალტო",
+      "ru": "Шерстяное зимнее пальто",
+      "en": "Wool winter coat"
+    },
+    "sizes": {
+      "type": "shirt",
+      "options": [
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "image": "/products/wool-winter-coat.jpg"
   },
-  "sizes": {
-   "type": "shirt",
-   "options": [
-    "M",
-    "L",
-    "XL"
-   ]
-  }
- },
- {
-  "id": 5,
-  "slug": "brembo-ceramic-brake-pads",
-  "category": "car-parts",
-  "brand": "Brembo",
-  "price": 185,
-  "stock": 20,
-  "rating": 4.9,
-  "reviews": 112,
-  "name": {
-   "ka": "კერამიკული სამუხრუჭე ხუნდები",
-   "ru": "Керамические тормозные колодки",
-   "en": "Ceramic brake pads"
+  {
+    "id": 5,
+    "slug": "brembo-ceramic-brake-pads",
+    "category": "car-parts",
+    "brand": "Brembo",
+    "price": 185,
+    "stock": 20,
+    "rating": 4.9,
+    "reviews": 112,
+    "name": {
+      "ka": "კერამიკული სამუხრუჭე ხუნდები",
+      "ru": "Керамические тормозные колодки",
+      "en": "Ceramic brake pads"
+    },
+    "fitment": [
+      {
+        "make": "Toyota",
+        "model": "Corolla",
+        "from": 2014,
+        "to": 2019
+      },
+      {
+        "make": "Volkswagen",
+        "model": "Golf",
+        "from": 2013,
+        "to": 2020
+      }
+    ],
+    "image": "/products/brembo-ceramic-brake-pads.jpg"
   },
-  "fitment": [
-   {
-    "make": "Toyota",
-    "model": "Corolla",
-    "from": 2014,
-    "to": 2019
-   },
-   {
-    "make": "Volkswagen",
-    "model": "Golf",
-    "from": 2013,
-    "to": 2020
-   }
-  ]
- },
- {
-  "id": 6,
-  "slug": "oil-filter-set",
-  "category": "car-parts",
-  "brand": "Mann",
-  "price": 48,
-  "stock": 35,
-  "rating": 4.5,
-  "reviews": 80,
-  "name": {
-   "ka": "ზეთის ფილტრი (ნაკრები 3 ც.)",
-   "ru": "Масляный фильтр (набор 3 шт.)",
-   "en": "Oil filter (set of 3)"
+  {
+    "id": 6,
+    "slug": "oil-filter-set",
+    "category": "car-parts",
+    "brand": "Mann",
+    "price": 48,
+    "stock": 35,
+    "rating": 4.5,
+    "reviews": 80,
+    "name": {
+      "ka": "ზეთის ფილტრი (ნაკრები 3 ც.)",
+      "ru": "Масляный фильтр (набор 3 шт.)",
+      "en": "Oil filter (set of 3)"
+    },
+    "fitment": [
+      {
+        "make": "Toyota",
+        "model": "Corolla",
+        "from": 2014,
+        "to": 2019
+      },
+      {
+        "make": "Hyundai",
+        "model": "Elantra",
+        "from": 2016,
+        "to": 2020
+      }
+    ],
+    "image": "/products/oil-filter-set.jpg"
   },
-  "fitment": [
-   {
-    "make": "Toyota",
-    "model": "Corolla",
-    "from": 2014,
-    "to": 2019
-   },
-   {
-    "make": "Hyundai",
-    "model": "Elantra",
-    "from": 2016,
-    "to": 2020
-   }
-  ]
- },
- {
-  "id": 7,
-  "slug": "led-headlight-h7",
-  "category": "car-parts",
-  "brand": "Philips",
-  "price": 96,
-  "stock": 0,
-  "rating": 4.2,
-  "reviews": 29,
-  "name": {
-   "ka": "LED ფარის ნათურა H7 (წყვილი)",
-   "ru": "LED лампы фар H7 (пара)",
-   "en": "LED headlight bulbs H7 (pair)"
+  {
+    "id": 7,
+    "slug": "led-headlight-h7",
+    "category": "car-parts",
+    "brand": "Philips",
+    "price": 96,
+    "stock": 0,
+    "rating": 4.2,
+    "reviews": 29,
+    "name": {
+      "ka": "LED ფარის ნათურა H7 (წყვილი)",
+      "ru": "LED лампы фар H7 (пара)",
+      "en": "LED headlight bulbs H7 (pair)"
+    },
+    "fitment": [
+      {
+        "make": "Volkswagen",
+        "model": "Golf",
+        "from": 2013,
+        "to": 2020
+      },
+      {
+        "make": "Ford",
+        "model": "Focus",
+        "from": 2015,
+        "to": 2018
+      }
+    ],
+    "image": "/products/led-headlight-h7.jpg"
   },
-  "fitment": [
-   {
-    "make": "Volkswagen",
-    "model": "Golf",
-    "from": 2013,
-    "to": 2020
-   },
-   {
-    "make": "Ford",
-    "model": "Focus",
-    "from": 2015,
-    "to": 2018
-   }
-  ]
- },
- {
-  "id": 8,
-  "slug": "brake-disc-front",
-  "category": "car-parts",
-  "brand": "Zimmermann",
-  "price": 139,
-  "stock": 9,
-  "rating": 4.4,
-  "reviews": 15,
-  "name": {
-   "ka": "წინა სამუხრუჭე დისკი",
-   "ru": "Передний тормозной диск",
-   "en": "Front brake disc"
+  {
+    "id": 8,
+    "slug": "brake-disc-front",
+    "category": "car-parts",
+    "brand": "Zimmermann",
+    "price": 139,
+    "stock": 9,
+    "rating": 4.4,
+    "reviews": 15,
+    "name": {
+      "ka": "წინა სამუხრუჭე დისკი",
+      "ru": "Передний тормозной диск",
+      "en": "Front brake disc"
+    },
+    "fitment": [
+      {
+        "make": "Hyundai",
+        "model": "Elantra",
+        "from": 2016,
+        "to": 2020
+      }
+    ],
+    "image": "/products/brake-disc-front.jpg"
   },
-  "fitment": [
-   {
-    "make": "Hyundai",
-    "model": "Elantra",
-    "from": 2016,
-    "to": 2020
-   }
-  ]
- },
- {
-  "id": 24,
-  "slug": "air-compressor-portable",
-  "category": "car-parts",
-  "brand": "Bosch",
-  "price": 245,
-  "stock": 6,
-  "rating": 4.5,
-  "reviews": 27,
-  "name": {
-   "ka": "პორტატიული საჰაერო კომპრესორი",
-   "ru": "Портативный воздушный компрессор",
-   "en": "Portable air compressor"
+  {
+    "id": 24,
+    "slug": "air-compressor-portable",
+    "category": "car-parts",
+    "brand": "Bosch",
+    "price": 245,
+    "stock": 6,
+    "rating": 4.5,
+    "reviews": 27,
+    "name": {
+      "ka": "პორტატიული საჰაერო კომპრესორი",
+      "ru": "Портативный воздушный компрессор",
+      "en": "Portable air compressor"
+    },
+    "universal": true,
+    "image": "/products/air-compressor-portable.jpg"
   },
-  "universal": true
- },
- {
-  "id": 9,
-  "slug": "motorcycle-chain-kit",
-  "category": "moto",
-  "brand": "DID",
-  "price": 210,
-  "stock": 6,
-  "rating": 4.7,
-  "reviews": 22,
-  "name": {
-   "ka": "მოტოციკლის ჯაჭვის კომპლექტი",
-   "ru": "Комплект цепи для мотоцикла",
-   "en": "Motorcycle chain kit"
+  {
+    "id": 9,
+    "slug": "motorcycle-chain-kit",
+    "category": "moto",
+    "brand": "DID",
+    "price": 210,
+    "stock": 6,
+    "rating": 4.7,
+    "reviews": 22,
+    "name": {
+      "ka": "მოტოციკლის ჯაჭვის კომპლექტი",
+      "ru": "Комплект цепи для мотоцикла",
+      "en": "Motorcycle chain kit"
+    },
+    "fitment": [
+      {
+        "make": "Yamaha",
+        "model": "MT-07",
+        "from": 2018,
+        "to": 2023
+      },
+      {
+        "make": "Honda",
+        "model": "CB650R",
+        "from": 2019,
+        "to": 2023
+      }
+    ],
+    "image": "/products/motorcycle-chain-kit.jpg"
   },
-  "fitment": [
-   {
-    "make": "Yamaha",
-    "model": "MT-07",
-    "from": 2018,
-    "to": 2023
-   },
-   {
-    "make": "Honda",
-    "model": "CB650R",
-    "from": 2019,
-    "to": 2023
-   }
-  ]
- },
- {
-  "id": 10,
-  "slug": "moto-brake-lever",
-  "category": "moto",
-  "brand": "Rizoma",
-  "price": 74,
-  "stock": 11,
-  "rating": 4.1,
-  "reviews": 9,
-  "name": {
-   "ka": "რეგულირებადი სამუხრუჭე ბერკეტი",
-   "ru": "Регулируемый рычаг тормоза",
-   "en": "Adjustable brake lever"
+  {
+    "id": 10,
+    "slug": "moto-brake-lever",
+    "category": "moto",
+    "brand": "Rizoma",
+    "price": 74,
+    "stock": 11,
+    "rating": 4.1,
+    "reviews": 9,
+    "name": {
+      "ka": "რეგულირებადი სამუხრუჭე ბერკეტი",
+      "ru": "Регулируемый рычаг тормоза",
+      "en": "Adjustable brake lever"
+    },
+    "fitment": [
+      {
+        "make": "Yamaha",
+        "model": "MT-07",
+        "from": 2018,
+        "to": 2023
+      }
+    ],
+    "image": "/products/moto-brake-lever.jpg"
   },
-  "fitment": [
-   {
-    "make": "Yamaha",
-    "model": "MT-07",
-    "from": 2018,
-    "to": 2023
-   }
-  ]
- },
- {
-  "id": 11,
-  "slug": "sony-anc-headphones",
-  "category": "electronics",
-  "brand": "Sony",
-  "price": 389,
-  "stock": 14,
-  "rating": 4.8,
-  "reviews": 240,
-  "name": {
-   "ka": "უსადენო ყურსასმენები ANC",
-   "ru": "Беспроводные наушники ANC",
-   "en": "Wireless ANC headphones"
-  }
- },
- {
-  "id": 12,
-  "slug": "smart-watch-s3",
-  "category": "electronics",
-  "brand": "Xiaomi",
-  "price": 219,
-  "stock": 18,
-  "rating": 4.4,
-  "reviews": 96,
-  "name": {
-   "ka": "სმარტ საათი S3",
-   "ru": "Смарт-часы S3",
-   "en": "Smart watch S3"
-  }
- },
- {
-  "id": 13,
-  "slug": "usb-c-charger-65w",
-  "category": "electronics",
-  "brand": "Anker",
-  "price": 89,
-  "stock": 40,
-  "rating": 4.6,
-  "reviews": 150,
-  "name": {
-   "ka": "USB-C დამტენი 65W",
-   "ru": "Зарядное устройство USB-C 65W",
-   "en": "USB-C charger 65W"
-  }
- },
- {
-  "id": 14,
-  "slug": "portable-speaker",
-  "category": "electronics",
-  "brand": "JBL",
-  "price": 169,
-  "stock": 0,
-  "rating": 4.5,
-  "reviews": 61,
-  "name": {
-   "ka": "პორტატიული დინამიკი",
-   "ru": "Портативная колонка",
-   "en": "Portable speaker"
-  }
- },
- {
-  "id": 15,
-  "slug": "kids-running-sneakers",
-  "category": "kids",
-  "brand": "Stride Kids",
-  "price": 119,
-  "stock": 15,
-  "rating": 4.6,
-  "reviews": 47,
-  "name": {
-   "ka": "ბავშვის სპორტული ფეხსაცმელი",
-   "ru": "Детские кроссовки",
-   "en": "Kids running sneakers"
+  {
+    "id": 11,
+    "slug": "sony-anc-headphones",
+    "category": "electronics",
+    "brand": "Sony",
+    "price": 389,
+    "stock": 14,
+    "rating": 4.8,
+    "reviews": 240,
+    "name": {
+      "ka": "უსადენო ყურსასმენები ANC",
+      "ru": "Беспроводные наушники ANC",
+      "en": "Wireless ANC headphones"
+    },
+    "image": "/products/sony-anc-headphones.jpg"
   },
-  "sizes": {
-   "type": "kidShoes",
-   "options": [
-    "25",
-    "27",
-    "29",
-    "31",
-    "33"
-   ]
-  }
- },
- {
-  "id": 16,
-  "slug": "kids-puzzle-set",
-  "category": "kids",
-  "brand": "Mindy",
-  "price": 58,
-  "stock": 22,
-  "rating": 4.7,
-  "reviews": 34,
-  "name": {
-   "ka": "განმავითარებელი ფაზლების ნაკრები",
-   "ru": "Набор развивающих пазлов",
-   "en": "Educational puzzle set"
-  }
- },
- {
-  "id": 17,
-  "slug": "dog-food-adult-medium",
-  "category": "pets",
-  "brand": "Royal Canin",
-  "price": 96,
-  "stock": 25,
-  "rating": 4.8,
-  "reviews": 190,
-  "name": {
-   "ka": "საკვები ზრდასრული ძაღლისთვის (საშუალო ჯიში)",
-   "ru": "Корм для взрослых собак (средние породы)",
-   "en": "Adult dog food (medium breed)"
+  {
+    "id": 12,
+    "slug": "smart-watch-s3",
+    "category": "electronics",
+    "brand": "Xiaomi",
+    "price": 219,
+    "stock": 18,
+    "rating": 4.4,
+    "reviews": 96,
+    "name": {
+      "ka": "სმარტ საათი S3",
+      "ru": "Смарт-часы S3",
+      "en": "Smart watch S3"
+    },
+    "image": "/products/smart-watch-s3.jpg"
   },
-  "pet": {
-   "type": "dog",
-   "sizes": [
-    "M"
-   ]
-  }
- },
- {
-  "id": 18,
-  "slug": "cat-litter-clumping",
-  "category": "pets",
-  "brand": "Catsan",
-  "price": 42,
-  "stock": 30,
-  "rating": 4.4,
-  "reviews": 75,
-  "name": {
-   "ka": "კატის ქვიშა 10 კგ",
-   "ru": "Наполнитель для кошек 10 кг",
-   "en": "Cat litter 10 kg"
+  {
+    "id": 13,
+    "slug": "usb-c-charger-65w",
+    "category": "electronics",
+    "brand": "Anker",
+    "price": 89,
+    "stock": 40,
+    "rating": 4.6,
+    "reviews": 150,
+    "name": {
+      "ka": "USB-C დამტენი 65W",
+      "ru": "Зарядное устройство USB-C 65W",
+      "en": "USB-C charger 65W"
+    },
+    "image": "/products/usb-c-charger-65w.jpg"
   },
-  "pet": {
-   "type": "cat"
-  }
- },
- {
-  "id": 19,
-  "slug": "dog-leash-reflective",
-  "category": "pets",
-  "brand": "Trixie",
-  "price": 34,
-  "stock": 18,
-  "rating": 4.3,
-  "reviews": 26,
-  "name": {
-   "ka": "ამრეკლი საბელი ძაღლისთვის",
-   "ru": "Светоотражающий поводок для собак",
-   "en": "Reflective dog leash"
+  {
+    "id": 14,
+    "slug": "portable-speaker",
+    "category": "electronics",
+    "brand": "JBL",
+    "price": 169,
+    "stock": 0,
+    "rating": 4.5,
+    "reviews": 61,
+    "name": {
+      "ka": "პორტატიული დინამიკი",
+      "ru": "Портативная колонка",
+      "en": "Portable speaker"
+    },
+    "image": "/products/portable-speaker.jpg"
   },
-  "pet": {
-   "type": "dog",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ]
+  {
+    "id": 15,
+    "slug": "kids-running-sneakers",
+    "category": "kids",
+    "brand": "Stride Kids",
+    "price": 119,
+    "stock": 15,
+    "rating": 4.6,
+    "reviews": 47,
+    "name": {
+      "ka": "ბავშვის სპორტული ფეხსაცმელი",
+      "ru": "Детские кроссовки",
+      "en": "Kids running sneakers"
+    },
+    "sizes": {
+      "type": "kidShoes",
+      "options": [
+        "25",
+        "27",
+        "29",
+        "31",
+        "33"
+      ]
+    },
+    "image": "/products/kids-running-sneakers.jpg"
+  },
+  {
+    "id": 16,
+    "slug": "kids-puzzle-set",
+    "category": "kids",
+    "brand": "Mindy",
+    "price": 58,
+    "stock": 22,
+    "rating": 4.7,
+    "reviews": 34,
+    "name": {
+      "ka": "განმავითარებელი ფაზლების ნაკრები",
+      "ru": "Набор развивающих пазлов",
+      "en": "Educational puzzle set"
+    },
+    "image": "/products/kids-puzzle-set.jpg"
+  },
+  {
+    "id": 17,
+    "slug": "dog-food-adult-medium",
+    "category": "pets",
+    "brand": "Royal Canin",
+    "price": 96,
+    "stock": 25,
+    "rating": 4.8,
+    "reviews": 190,
+    "name": {
+      "ka": "საკვები ზრდასრული ძაღლისთვის (საშუალო ჯიში)",
+      "ru": "Корм для взрослых собак (средние породы)",
+      "en": "Adult dog food (medium breed)"
+    },
+    "pet": {
+      "type": "dog",
+      "sizes": [
+        "M"
+      ]
+    },
+    "image": "/products/dog-food-adult-medium.jpg"
+  },
+  {
+    "id": 18,
+    "slug": "cat-litter-clumping",
+    "category": "pets",
+    "brand": "Catsan",
+    "price": 42,
+    "stock": 30,
+    "rating": 4.4,
+    "reviews": 75,
+    "name": {
+      "ka": "კატის ქვიშა 10 კგ",
+      "ru": "Наполнитель для кошек 10 кг",
+      "en": "Cat litter 10 kg"
+    },
+    "pet": {
+      "type": "cat"
+    },
+    "image": "/products/cat-litter-clumping.jpg"
+  },
+  {
+    "id": 19,
+    "slug": "dog-leash-reflective",
+    "category": "pets",
+    "brand": "Trixie",
+    "price": 34,
+    "stock": 18,
+    "rating": 4.3,
+    "reviews": 26,
+    "name": {
+      "ka": "ამრეკლი საბელი ძაღლისთვის",
+      "ru": "Светоотражающий поводок для собак",
+      "en": "Reflective dog leash"
+    },
+    "pet": {
+      "type": "dog",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    "image": "/products/dog-leash-reflective.jpg"
+  },
+  {
+    "id": 20,
+    "slug": "ceramic-coffee-set",
+    "category": "home",
+    "brand": "Kera",
+    "price": 129,
+    "stock": 8,
+    "rating": 4.9,
+    "reviews": 33,
+    "name": {
+      "ka": "ხელნაკეთი კერამიკული ყავის ნაკრები",
+      "ru": "Керамический кофейный набор ручной работы",
+      "en": "Handmade ceramic coffee set"
+    },
+    "image": "/products/ceramic-coffee-set.jpg"
+  },
+  {
+    "id": 21,
+    "slug": "linen-bed-set",
+    "category": "home",
+    "brand": "Lino",
+    "price": 199,
+    "stock": 5,
+    "rating": 4.6,
+    "reviews": 41,
+    "name": {
+      "ka": "სელის თეთრეულის ნაკრები (ორადგილიანი)",
+      "ru": "Льняной комплект белья (двуспальный)",
+      "en": "Linen bedding set (double)"
+    },
+    "image": "/products/linen-bed-set.jpg"
+  },
+  {
+    "id": 22,
+    "slug": "garden-hose-30m",
+    "category": "home",
+    "brand": "Gardena",
+    "price": 88,
+    "stock": 10,
+    "rating": 4.2,
+    "reviews": 18,
+    "name": {
+      "ka": "ბაღის სარწყავი შლანგი 30 მ",
+      "ru": "Садовый шланг 30 м",
+      "en": "Garden hose 30 m"
+    },
+    "image": "/products/garden-hose-30m.jpg"
+  },
+  {
+    "id": 23,
+    "slug": "led-desk-lamp",
+    "category": "home",
+    "brand": "Xiaomi",
+    "price": 79,
+    "stock": 16,
+    "rating": 4.5,
+    "reviews": 52,
+    "name": {
+      "ka": "LED სამაგიდო ლამპა",
+      "ru": "Настольная LED-лампа",
+      "en": "LED desk lamp"
+    },
+    "image": "/products/led-desk-lamp.jpg"
   }
- },
- {
-  "id": 20,
-  "slug": "ceramic-coffee-set",
-  "category": "home",
-  "brand": "Kera",
-  "price": 129,
-  "stock": 8,
-  "rating": 4.9,
-  "reviews": 33,
-  "name": {
-   "ka": "ხელნაკეთი კერამიკული ყავის ნაკრები",
-   "ru": "Керамический кофейный набор ручной работы",
-   "en": "Handmade ceramic coffee set"
-  }
- },
- {
-  "id": 21,
-  "slug": "linen-bed-set",
-  "category": "home",
-  "brand": "Lino",
-  "price": 199,
-  "stock": 5,
-  "rating": 4.6,
-  "reviews": 41,
-  "name": {
-   "ka": "სელის თეთრეულის ნაკრები (ორადგილიანი)",
-   "ru": "Льняной комплект белья (двуспальный)",
-   "en": "Linen bedding set (double)"
-  }
- },
- {
-  "id": 22,
-  "slug": "garden-hose-30m",
-  "category": "home",
-  "brand": "Gardena",
-  "price": 88,
-  "stock": 10,
-  "rating": 4.2,
-  "reviews": 18,
-  "name": {
-   "ka": "ბაღის სარწყავი შლანგი 30 მ",
-   "ru": "Садовый шланг 30 м",
-   "en": "Garden hose 30 m"
-  }
- },
- {
-  "id": 23,
-  "slug": "led-desk-lamp",
-  "category": "home",
-  "brand": "Xiaomi",
-  "price": 79,
-  "stock": 16,
-  "rating": 4.5,
-  "reviews": 52,
-  "name": {
-   "ka": "LED სამაგიდო ლამპა",
-   "ru": "Настольная LED-лампа",
-   "en": "LED desk lamp"
-  }
- }
 ]
