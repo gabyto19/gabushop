@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { ProductGallery } from "@/components/ProductGallery";
 import { ProductGrid } from "@/components/ProductCard";
 import { FitBadge, Price, ProductImage, StockBadge } from "@/components/ui";
 import { useT } from "@/lib/i18n";
@@ -18,14 +19,11 @@ export function ProductView({ slug }: { slug: string }) {
   const { profile } = useStore();
   const [picked, setPicked] = useState<string>();
   const [added, setAdded] = useState(false);
-  const [shown, setShown] = useState<string>();
   if (!p) return null; // removed from the catalog since this page was rendered
 
   // Default to the profile's size until the shopper picks another one.
   const size = picked ?? preferredSize(p, profile);
   const photos = productImages(p);
-  // The picked thumbnail, unless that photo has since been removed from the product.
-  const photo = shown && photos.includes(shown) ? shown : photos[0];
   const needsSize = Boolean(p.sizes) && !size;
   const category = categoryById[p.category];
   const similar = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
@@ -33,34 +31,11 @@ export function ProductView({ slug }: { slug: string }) {
   return (
     <>
       <div className="grid gap-8 md:grid-cols-[1.45fr_1fr] md:gap-16">
-        <div className="flex flex-col gap-3 md:gap-4">
-          {photos.length ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo} alt={p.name[locale]} className="aspect-square w-full rounded-card bg-surface-low object-cover" />
-          ) : (
-            <ProductImage product={p} className="w-full rounded-card text-3xl md:text-5xl" />
-          )}
-          {photos.length > 1 && (
-            <ul className="grid grid-cols-5 gap-2 md:grid-cols-6 md:gap-3">
-              {photos.map((src, index) => (
-                <li key={src}>
-                  <button
-                    type="button"
-                    aria-label={`${index + 1} / ${photos.length}`}
-                    aria-pressed={src === photo}
-                    onClick={() => setShown(src)}
-                    className={`block w-full overflow-hidden rounded-xl border-2 transition-opacity duration-150 ${
-                      src === photo ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt="" loading="lazy" className="aspect-square w-full bg-surface-low object-cover" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        {photos.length ? (
+          <ProductGallery photos={photos} alt={p.name[locale]} />
+        ) : (
+          <ProductImage product={p} className="w-full rounded-card text-3xl md:text-5xl" />
+        )}
 
         <div className="flex flex-col md:pt-6">
           <p className="text-sm text-muted">
