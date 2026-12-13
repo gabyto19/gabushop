@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 
-const ZOOM = 2.5;
+const TAP_ZOOM = 2.5; // a tap zooms to this
+const MAX_ZOOM = 4; // a pinch can go up to this
 const hideScrollbar = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 const roundButton = "flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink disabled:opacity-0";
 
@@ -16,7 +17,7 @@ function scrollToSlide(el: HTMLElement | null, index: number, smooth: boolean) {
 
 /**
  * Product photos: a strip that swipes on touch screens, with arrows and thumbnails,
- * and a full-screen viewer (tap a photo) where a tap zooms in and out.
+ * and a full-screen viewer (tap a photo) where a tap or a two-finger pinch zooms.
  */
 export function ProductGallery({ photos, alt }: { photos: string[]; alt: string }) {
   const strip = useRef<HTMLDivElement>(null);
@@ -113,6 +114,14 @@ export function ProductGallery({ photos, alt }: { photos: string[]; alt: string 
   );
 }
 
+/** Zoom of the photo on screen: `base` is its width in px when it just fits, `scale` multiplies it. */
+interface Zoom {
+  scale: number;
+  base: number;
+}
+
+const distance = (t: React.TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
 function Viewer({
   photos,
   alt,
@@ -127,9 +136,11 @@ function Viewer({
   const dialog = useRef<HTMLDialogElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(start);
-  const [zoomed, setZoomed] = useState(false);
-  // Where in the photo (0..1) the zoom was requested, so that spot stays under the finger.
-  const focus = useRef({ x: 0.5, y: 0.5 });
+  const [zoom, setZoom] = useState<Zoom | null>(null);
+  // The spot of the photo (fx, fy as 0..1) that has to stay at screen point (x, y) after a zoom change.
+  const anchor = useRef({ fx: 0.5, fy: 0.5, x: 0, y: 0 });
+  // Two-finger gesture in progress: finger distance and zoom when it began.
+  const pinch = useRef<{ distance: number; scale: number; base: number } | null>(null);
 
   useEffect(() => {
     dialog.current?.showModal();
@@ -143,20 +154,29 @@ function Viewer({
     };
   }, [start]);
 
-  // After zooming in, bring the tapped spot to the middle of the screen.
+  // After every zoom change, scroll so the anchored spot is back under the fingers.
   useLayoutEffect(() => {
     const slide = strip.current?.children[index] as HTMLElement | undefined;
-    if (!zoomed || !slide) return;
-    slide.scrollTo({
-      left: focus.current.x * slide.scrollWidth - slide.clientWidth / 2,
-      top: focus.current.y * slide.scrollHeight - slide.clientHeight / 2,
+    const img = slide?.querySelector("img");
+    if (!zoom || !slide || !img) return;
+    const box = img.getBoundingClientRect();
+    slide.scrollBy({
+      left: box.left + anchor.current.fx * box.width - anchor.current.x,
+      top: box.top + anchor.current.fy * box.height - anchor.current.y,
       behavior: "instant",
     });
-  }, [zoomed, index]);
+  }, [zoom, index]);
+
+  /** Remember which spot of the photo is at screen point (x, y). */
+  function setAnchor(img: HTMLImageElement, x: number, y: number) {
+    const box = img.getBoundingClientRect();
+    anchor.current = { fx: (x - box.left) / box.width, fy: (y - box.top) / box.height, x, y };
+    return box;
+  }
 
   function go(next: number) {
     if (next < 0 || next >= photos.length) return;
-    setZoomed(false);
+    setZoom(null);
     scrollToSlide(strip.current, next, true);
   }
 
@@ -177,14 +197,40 @@ function Viewer({
           const now = slideOf(e.currentTarget);
           if (now === index) return;
           setIndex(now);
-          setZoomed(false);
+          setZoom(null);
         }}
-        className={`flex h-full w-full snap-x snap-mandatory overflow-x-auto ${zoomed ? "overflow-x-hidden" : ""} ${hideScrollbar}`}
+        className={`flex h-full w-full snap-x snap-mandatory ${zoom ? "overflow-x-hidden" : "overflow-x-auto"} ${hideScrollbar}`}
       >
         {photos.map((src, i) => {
-          const big = zoomed && i === index;
+          const big = zoom !== null && i === index;
           return (
-            <div key={src} className={`flex h-full w-full shrink-0 snap-center overflow-auto ${hideScrollbar}`}>
+            // touch-action: the browser still scrolls with one finger, but leaves two-finger pinches to us.
+            <div
+              key={src}
+              className={`flex h-full w-full shrink-0 touch-pan-x touch-pan-y snap-center overflow-auto ${hideScrollbar}`}
+              onTouchStart={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                if (e.touches.length !== 2 || i !== index || !img) return;
+                const [a, b] = [e.touches[0], e.touches[1]];
+                // The spot between the fingers is fixed for the whole gesture.
+                const box = setAnchor(img, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+                pinch.current = { distance: distance(e.touches), scale: zoom?.scale ?? 1, base: zoom?.base ?? box.width };
+              }}
+              onTouchMove={(e) => {
+                if (e.touches.length !== 2 || !pinch.current) return;
+                const [a, b] = [e.touches[0], e.touches[1]];
+                // Follow the fingers if they drift while pinching.
+                anchor.current = { ...anchor.current, x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+                const scale = Math.min(MAX_ZOOM, Math.max(1, (pinch.current.scale * distance(e.touches)) / pinch.current.distance));
+                setZoom({ scale, base: pinch.current.base });
+              }}
+              onTouchEnd={(e) => {
+                if (e.touches.length >= 2) return;
+                pinch.current = null;
+                // Pinched (almost) all the way back: return to the fitted photo and to swiping.
+                if (zoom && zoom.scale < 1.05) setZoom(null);
+              }}
+            >
               {/* A tap anywhere on the photo toggles zoom; keyboard users have the browser's own zoom. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -192,12 +238,14 @@ function Viewer({
                 alt={`${alt} — ${i + 1} / ${photos.length}`}
                 draggable={false}
                 onClick={(e) => {
-                  const box = e.currentTarget.getBoundingClientRect();
-                  focus.current = { x: (e.clientX - box.left) / box.width, y: (e.clientY - box.top) / box.height };
-                  setZoomed(!big);
+                  if (big) return setZoom(null);
+                  const box = setAnchor(e.currentTarget, e.clientX, e.clientY);
+                  setZoom({ scale: TAP_ZOOM, base: box.width });
                 }}
-                style={big ? { width: `${ZOOM * 100}%` } : undefined}
-                className={`m-auto shrink-0 select-none ${big ? "max-w-none cursor-zoom-out" : "max-h-full max-w-full cursor-zoom-in object-contain"}`}
+                style={big ? { width: zoom.base * zoom.scale } : undefined}
+                className={`m-auto shrink-0 touch-pan-x touch-pan-y select-none ${
+                  big ? "max-w-none cursor-zoom-out" : "max-h-full max-w-full cursor-zoom-in object-contain"
+                }`}
               />
             </div>
           );
