@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, CircleHelp, Menu, MessageCircle, Phone, Search, ShoppingBag, User, X } from "lucide-react";
 import { useAccount } from "@/lib/account";
 import { useT } from "@/lib/i18n";
 import { categories } from "@/lib/categories";
@@ -16,7 +16,7 @@ const locales: { id: Locale; label: string }[] = [
   { id: "en", label: "Eng" },
 ];
 
-const iconButton = "flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-low";
+const iconButton = "flex h-10 w-9 shrink-0 sm:w-10 items-center justify-center rounded-full hover:bg-surface-low";
 
 export function Header() {
   const { t, locale } = useT();
@@ -33,33 +33,40 @@ export function Header() {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const links = [
+  // Main navigation. "Categories" sits after Home and opens the panel, so it is rendered separately.
+  const mainLinks = [
+    { href: "/deals", label: t("deals") },
+    { href: "/stores", label: t("stores") },
+    { href: "/auction", label: t("auction") },
+    { href: "/outlet", label: t("outlet") },
+    { href: "/gifts", label: t("gifts") },
+    { href: "/digital", label: t("digital") },
+  ];
+  const helpLinks = [
+    { href: "/help", label: t("help"), Icon: CircleHelp },
+    { href: "/contact", label: t("navContact"), Icon: Phone },
+    { href: "/chat", label: t("chat"), Icon: MessageCircle },
+  ];
+  const toolLinks = [
     { href: "/catalog", label: t("catalog") },
     { href: "/parts", label: t("partsFinder") },
     { href: "/profile", label: t("profile") },
   ];
   const linkClass = (href: string) =>
-    `transition-colors hover:text-ink ${pathname === href ? "font-medium text-ink" : "text-muted"}`;
+    `whitespace-nowrap transition-colors hover:text-ink ${pathname === href ? "font-medium text-ink" : "text-muted"}`;
 
   return (
     <header className="sticky top-0 z-30 bg-surface">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-5 md:h-20 md:px-12">
-        <Link href="/" onClick={close} className="mr-auto text-xl font-bold tracking-tight md:mr-0 md:text-[22px]">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-1 px-5 sm:gap-2 md:px-12">
+        <Link href="/" onClick={close} className="mr-auto text-xl font-bold tracking-tight md:text-[22px]">
           GabuShop
         </Link>
 
-        <nav aria-label={t("menu")} className="mx-auto hidden items-center gap-8 text-sm md:flex">
-          <button
-            type="button"
-            aria-expanded={panel === "menu"}
-            onClick={() => toggle("menu")}
-            className={`transition-colors hover:text-ink ${panel === "menu" ? "font-medium text-ink" : "text-muted"}`}
-          >
-            {t("categories")}
-          </button>
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={close} className={linkClass(l.href)}>
-              {l.label}
+        <nav aria-label={t("help")} className="ml-auto mr-4 hidden items-center gap-6 border-r border-line pr-6 text-[13px] lg:flex">
+          {helpLinks.map(({ href, label, Icon }) => (
+            <Link key={href} href={href} onClick={close} aria-current={pathname === href ? "page" : undefined} className={`flex items-center gap-1.5 ${linkClass(href)}`}>
+              <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+              {label}
             </Link>
           ))}
         </nav>
@@ -96,10 +103,30 @@ export function Header() {
           <ShoppingBag size={20} strokeWidth={1.5} aria-hidden="true" />
           <span className="min-w-3 text-xs font-semibold tabular-nums">{count}</span>
         </Link>
-        <button type="button" className={`${iconButton} md:hidden`} aria-label={t("menu")} aria-expanded={panel === "menu"} onClick={() => toggle("menu")}>
+        <button type="button" className={`${iconButton} lg:hidden`} aria-label={t("menu")} aria-expanded={panel === "menu"} onClick={() => toggle("menu")}>
           {panel === "menu" ? <X size={20} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.5} aria-hidden="true" />}
         </button>
       </div>
+
+      <nav aria-label={t("menu")} className="mx-auto hidden h-12 max-w-[1440px] items-center gap-7 px-12 text-sm lg:flex xl:gap-9">
+        <Link href="/" onClick={close} aria-current={pathname === "/" ? "page" : undefined} className={linkClass("/")}>
+          {t("home")}
+        </Link>
+        <button
+          type="button"
+          aria-expanded={panel === "menu"}
+          onClick={() => toggle("menu")}
+          className={`flex items-center gap-1 whitespace-nowrap transition-colors hover:text-ink ${panel === "menu" ? "font-medium text-ink" : "text-muted"}`}
+        >
+          {t("categories")}
+          <ChevronDown size={15} strokeWidth={1.5} className={`transition-transform duration-150 ${panel === "menu" ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+        {mainLinks.map((l) => (
+          <Link key={l.href} href={l.href} onClick={close} aria-current={pathname === l.href ? "page" : undefined} className={linkClass(l.href)}>
+            {l.label}
+          </Link>
+        ))}
+      </nav>
 
       {panel === "search" && (
         <div className="border-t border-line">
@@ -128,10 +155,11 @@ export function Header() {
       )}
 
       {panel === "menu" && (
-        <div className="border-t border-line">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line lg:max-h-[calc(100dvh-7rem)]">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-8 md:px-12">
-            <nav aria-label={t("menu")} className="flex flex-col gap-4 text-lg font-medium md:hidden">
-              {links.map((l) => (
+            <nav aria-label={t("menu")} className="flex flex-col gap-4 text-lg font-medium lg:hidden">
+              <Link href="/" onClick={close}>{t("home")}</Link>
+              {mainLinks.map((l) => (
                 <Link key={l.href} href={l.href} onClick={close}>
                   {l.label}
                 </Link>
@@ -151,6 +179,21 @@ export function Header() {
                   </li>
                 ))}
               </ul>
+            </nav>
+            <nav aria-label={t("catalog")} className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6 text-sm text-muted">
+              {toolLinks.map((l) => (
+                <Link key={l.href} href={l.href} onClick={close} className="hover:text-ink">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label={t("help")} className="flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6 text-sm lg:hidden">
+              {helpLinks.map(({ href, label, Icon }) => (
+                <Link key={href} href={href} onClick={close} className="flex items-center gap-2">
+                  <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+                  {label}
+                </Link>
+              ))}
             </nav>
           </div>
         </div>
