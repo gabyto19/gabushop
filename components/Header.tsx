@@ -16,7 +16,7 @@ const locales: { id: Locale; label: string }[] = [
   { id: "en", label: "Eng" },
 ];
 
-const iconButton = "flex h-10 w-9 shrink-0 sm:w-10 items-center justify-center rounded-full hover:bg-surface-low";
+const iconButton = "flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-full hover:bg-surface-low";
 
 export function Header() {
   const { t, locale } = useT();
@@ -57,7 +57,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-surface">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-1 px-5 sm:gap-2 md:px-12">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-0.5 px-4 sm:gap-2 sm:px-5 md:px-12">
         <Link href="/" onClick={close} className="mr-auto text-xl font-bold tracking-tight md:text-[22px]">
           GabuShop
         </Link>
@@ -71,7 +71,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="mr-1 flex items-center text-[13px] md:mr-3" role="group" aria-label="Language">
+        <div className="flex items-center text-xs sm:mr-1 sm:text-[13px] md:mr-3" role="group" aria-label="Language">
           {locales.map((l, i) => (
             <span key={l.id} className="flex items-center">
               {i > 0 && <span className="text-line" aria-hidden="true">/</span>}
@@ -99,7 +99,7 @@ export function Header() {
         >
           <User size={20} strokeWidth={1.5} aria-hidden="true" />
         </Link>
-        <Link href="/cart" onClick={close} className="flex h-10 items-center gap-1 rounded-full px-2 hover:bg-surface-low" aria-label={`${t("cart")}: ${count}`}>
+        <Link href="/cart" onClick={close} className="flex h-10 shrink-0 items-center gap-1 rounded-full px-1.5 hover:bg-surface-low" aria-label={`${t("cart")}: ${count}`}>
           <ShoppingBag size={20} strokeWidth={1.5} aria-hidden="true" />
           <span className="min-w-3 text-xs font-semibold tabular-nums">{count}</span>
         </Link>
